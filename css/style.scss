@@ -940,12 +940,13 @@ header {
 }
 .CountriesSection {
   position: relative;
-  padding: 80px;
+  padding: 80px 0;
   background-color: $mainColor05;
   .CountriesTitleHeading {
-    margin-bottom: 24px;
+    padding: 24px;
     position: relative;
     text-align: center;
+    text-wrap: balance;
     h2 {
       margin: 0px auto;
       font-family: "fontBold";
@@ -953,7 +954,7 @@ header {
     }
   }
   .CountriesBlock {
-    padding: 30px;
+    padding: 20px;
     background-color: $whiteColor;
     box-shadow: 0px 0px 25px $mainColor20;
     border-radius: 10px;
@@ -965,7 +966,6 @@ header {
     overflow: hidden;
     text-align: center;
     transition: 0.5s all ease;
-    margin-bottom: 30px;
     &:hover {
       background-color: $mainColor;
       &:after {
