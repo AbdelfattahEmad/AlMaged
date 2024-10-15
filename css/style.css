@@ -585,7 +585,7 @@ header .inner .language span {
 header.headerAnimate .inner {
   width: min(100% - 8px, 1320px);
   background-color: #ffffff;
-  box-shadow: 0px 20px 100px rgba(238, 170, 44, 0.5411764706);
+  box-shadow: 0px 20px 100px rgba(238, 170, 44, 0.2);
   padding: 4px 24px;
 }
 
@@ -714,15 +714,27 @@ header.headerAnimate .inner {
 }
 
 .warning {
-  color: red;
-  background-color: rgba(255, 0, 0, 0.1);
   width: min(100% - 24px, 1320px);
   text-align: center;
   padding: 8px 24px;
   margin: 8px auto;
   border-radius: 12px;
   position: relative;
-  z-index: 2;
+  z-index: 20;
+  position: fixed;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+}
+.warning p {
+  flex: 1;
+}
+.warning .btnClose {
+  padding: 8px;
+  font-size: 24px;
+  line-height: 14px;
 }
 
 .services {
@@ -1021,6 +1033,10 @@ header.headerAnimate .inner {
 .CountriesSection .CountriesBlock:hover .CountriesContent a.defaultBtn:hover {
   color: #3c5c98 !important;
 }
+.CountriesSection .CountriesBlock:hover .customBtn {
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
 .CountriesSection .CountriesBlock:before {
   width: 110px;
   height: 110px;
@@ -1045,7 +1061,7 @@ header.headerAnimate .inner {
   background-color: rgb(238, 170, 44);
   color: #ffffff;
   border-radius: 50%;
-  opacity: 0.04;
+  opacity: 0.1;
   z-index: -1;
   transition: 0.5s all ease;
 }
@@ -1099,15 +1115,149 @@ header.headerAnimate .inner {
   display: block;
   font-size: 15px;
   color: #17171d;
+  transition: 0.3s ease-in-out;
 }
 .CountriesSection .CountriesBlock .customBtn {
-  background-color: rgb(238, 170, 44);
-  color: #ffffff;
-  border: 1px solid #ffffff;
+  background-color: rgba(238, 170, 44, 0.05);
+  color: rgb(238, 170, 44);
+  border: 1px solid rgba(238, 170, 44, 0.2);
 }
 .CountriesSection .CountriesBlock .customBtn::after {
   background-color: #ffffff;
 }
 .CountriesSection .CountriesBlock .customBtn:hover {
   color: rgb(238, 170, 44);
+}
+
+.requirementsSection {
+  position: relative;
+  padding: 100px 0 100px 0;
+}
+.requirementsSection .requirementsTitleHeading {
+  padding: 24px;
+  position: relative;
+  text-wrap: balance;
+  width: min(100% - 24px, 800px);
+}
+.requirementsSection .requirementsTitleHeading h2 {
+  margin: 0px auto;
+  font-family: "fontBold";
+  color: rgb(238, 170, 44);
+}
+.requirementsSection .sectionTitle h3 {
+  font-size: 22px;
+  text-align: center;
+  margin: 30px 0 50px 0;
+}
+.requirementsSection .requirementsBox {
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  background: rgba(238, 170, 44, 0.05);
+  box-shadow: 0px 0px 1px rgb(238, 170, 44);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.requirementsSection .requirementsBox .requirementIcon {
+  background: rgb(238, 170, 44);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border-radius: 100px;
+}
+.requirementsSection .requirementsBox .requirementIcon svg {
+  width: 24px;
+  height: 24px;
+}
+.requirementsSection .requirementsBox .requirementIcon svg * {
+  fill: #ffffff;
+}
+.requirementsSection .title {
+  padding: 12px;
+}
+
+.ContactSection {
+  background-color: rgba(238, 170, 44, 0.05);
+  background-size: cover;
+  padding: 80px 0;
+}
+.ContactSection .ContactTitleHeading {
+  padding: 24px 0;
+  position: relative;
+  text-wrap: balance;
+  width: min(100% - 24px, 800px);
+}
+.ContactSection .ContactTitleHeading h4 {
+  font-family: "fontBold";
+  color: rgb(238, 170, 44);
+}
+.ContactSection .ContactBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ContactSection .ContactBlock .ContactBox {
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  transition: 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ContactSection .ContactBlock .ContactBox:hover {
+  box-shadow: 0px 0px 25px rgba(238, 170, 44, 0.2);
+}
+.ContactSection .ContactBlock .ContactBox .title {
+  background-color: rgb(238, 170, 44);
+  color: #fff;
+  font-size: 17px;
+  line-height: 28px;
+  padding: 5px 0px 5px 37px;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  margin-right: 10px;
+  position: relative;
+  z-index: 1;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.ContactSection .ContactBlock .ContactBox .title:before {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: -8px;
+  z-index: -1;
+  width: 0;
+  height: 0;
+  border-right: 9px solid transparent;
+  border-left: 0px solid transparent;
+  border-top: 8px solid rgba(133, 93, 20, 0.9);
+}
+.ContactSection .ContactBlock .ContactBox .title:after {
+  content: "";
+  background-color: rgb(238, 170, 44);
+  position: absolute;
+  top: 0px;
+  right: -40px;
+  bottom: 0px;
+  width: 46px;
+  z-index: -1;
+}
+.ContactSection .ContactMap {
+  border-radius: 12px;
+  width: 100%;
+  border: 4px solid #ffffff;
+  height: 100%;
+  min-height: 400px;
+}
+.ContactSection .ContactMap iframe {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
 }/*# sourceMappingURL=style.css.map */

@@ -564,7 +564,7 @@ header {
   &.headerAnimate .inner {
     width: min(100% - 8px, 1320px);
     background-color: $whiteColor;
-    box-shadow: 0px 20px 100px #eeaa2c8a;
+    box-shadow: 0px 20px 100px $mainColor20;
     padding: 4px 24px;
   }
 }
@@ -687,15 +687,27 @@ header {
   }
 }
 .warning {
-  color: red;
-  background-color: rgba(255, 0, 0, 0.1);
   width: min(100% - 24px, 1320px);
   text-align: center;
   padding: 8px 24px;
   margin: 8px auto;
   border-radius: 12px;
   position: relative;
-  z-index: 2;
+  z-index: 20;
+  position: fixed;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  p {
+    flex: 1;
+  }
+  .btnClose {
+    padding: 8px;
+    font-size: 24px;
+    line-height: 14px;
+  }
 }
 .services {
   position: relative;
@@ -991,6 +1003,10 @@ header {
           }
         }
       }
+      .customBtn {
+        color: $whiteColor;
+        border: 1px solid $whiteColor;
+      }
     }
     &:before {
       width: 110px;
@@ -1016,7 +1032,7 @@ header {
       background-color: $mainColor;
       color: $whiteColor;
       border-radius: 50%;
-      opacity: 0.04;
+      opacity: 0.1;
       z-index: -1;
       transition: 0.5s all ease;
     }
@@ -1063,24 +1079,157 @@ header {
         padding: 4px 15px;
         display: inline-block;
       }
-
       p {
         margin-bottom: 0px;
         display: block;
         font-size: 15px;
         color: #17171d;
+        transition: $transition;
       }
     }
-    .customBtn{
-      background-color: $mainColor;
-      color: $whiteColor;
-      border: 1px solid $whiteColor;
-      &::after{
+    .customBtn {
+      background-color: $mainColor05;
+      color: $mainColor;
+      border: 1px solid $mainColor20;
+      &::after {
         background-color: $whiteColor;
       }
-      &:hover{
+      &:hover {
         color: $mainColor;
       }
+    }
+  }
+}
+.requirementsSection {
+  position: relative;
+  padding: 100px 0 100px 0;
+  .requirementsTitleHeading {
+    padding: 24px;
+    position: relative;
+    text-wrap: balance;
+    width: min(100% - 24px, 800px);
+    h2 {
+      margin: 0px auto;
+      font-family: "fontBold";
+      color: $mainColor;
+    }
+  }
+  .sectionTitle {
+    h3 {
+      font-size: 22px;
+      text-align: center;
+      margin: 30px 0 50px 0;
+    }
+  }
+  .requirementsBox {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    background: $mainColor05;
+    box-shadow: 0px 0px 1px $mainColor;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    .requirementIcon {
+      background: $mainColor;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      border-radius: 100px;
+      svg {
+        width: 24px;
+        height: 24px;
+        * {
+          fill: $whiteColor;
+        }
+      }
+    }
+  }
+  .title {
+    padding: 12px;
+  }
+}
+.ContactSection {
+  background-color: $mainColor05;
+  background-size: cover;
+  padding: 80px 0;
+  .ContactTitleHeading {
+    padding: 24px 0;
+    position: relative;
+    text-wrap: balance;
+    width: min(100% - 24px, 800px);
+    h4 {
+      font-family: "fontBold";
+      color: $mainColor;
+    }
+  }
+  .ContactBlock {
+     display: flex;
+     flex-direction: column;
+     gap: 12px;
+    .ContactBox {
+      background-color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      transition: $transition;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      &:hover {
+        box-shadow: 0px 0px 25px $mainColor20;
+      }
+      .title {
+        background-color: $mainColor;
+        color: #fff;
+        font-size: 17px;
+        line-height: 28px;
+        padding: 5px 0px 5px 37px;
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+        margin-right: 10px;
+        position: relative;
+        z-index: 1;
+        width: fit-content;
+        &:before {
+          content: "";
+          position: absolute;
+          right: -40px;
+          bottom: -8px;
+          z-index: -1;
+          width: 0;
+          height: 0;
+          border-right: 9px solid transparent;
+          border-left: 0px solid transparent;
+          border-top: 8px solid $mainColor80;
+        }
+        &:after {
+          content: "";
+          background-color: $mainColor;
+          position: absolute;
+          top: 0px;
+          right: -40px;
+          bottom: 0px;
+          width: 46px;
+          z-index: -1;
+        }
+      }
+     
+    }
+  }
+  .ContactMap {
+    border-radius: 12px;
+    width: 100%;
+     border: 4px solid $whiteColor;
+    height: 100%;
+    min-height: 400px;
+    iframe {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
     }
   }
 }
