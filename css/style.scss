@@ -126,7 +126,7 @@ input {
 }
 .form-select,
 .form-control {
-  min-height: 40px;
+  min-height: 48px;
   &:focus {
     box-shadow: none;
   }
@@ -581,6 +581,7 @@ header {
   align-items: center;
   gap: 4px;
   width: fit-content;
+  transition: $transition;
   &::after {
     content: "";
     position: absolute;
@@ -861,7 +862,7 @@ header {
     gap: 12px;
     align-items: center;
     justify-content: flex-end;
- min-height: 100px;
+    min-height: 100px;
     .counterUp {
       font-weight: bold;
       font-size: 100px;
@@ -1412,7 +1413,7 @@ footer {
 }
 .banner {
   background: $mainColor;
-  padding-top: 140px;
+  padding-top: 120px;
   color: $whiteColor;
   .container {
     display: flex;
@@ -1452,6 +1453,15 @@ footer {
     display: flex;
     align-items: center;
     gap: 8px;
+    .icon{
+      svg{
+        width: 20px;
+        height: 20px;
+        *{
+          fill: $mainColor;
+        }
+      }
+    }
     img {
       width: 20px;
       height: 20px;
@@ -1465,10 +1475,11 @@ footer {
       justify-content: center;
     }
   }
+
   .inputDiv {
     position: relative;
     border: 1px solid $lightGrayColor;
-    padding: 0px 16px;
+    padding-left:  16px;
     border-radius: 12px;
     flex: 1;
     display: flex;
@@ -1515,6 +1526,12 @@ footer {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    a{
+      color: $mainColor;
+    }
+    button[type="submit"]{
+      margin: 0 auto;
+    }
   }
   .loginImg {
     width: 100%;
