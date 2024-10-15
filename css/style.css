@@ -645,7 +645,7 @@ header.headerAnimate .inner {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 80dvh;
+  height: 90dvh;
   min-height: 600px;
   isolation: isolate;
   border-radius: 0 0 24px 24px;
@@ -655,10 +655,11 @@ header.headerAnimate .inner {
   content: "";
   width: 100%;
   height: 100%;
-  background: linear-gradient(60deg, rgba(133, 93, 20, 0.9) 10%, rgba(133, 93, 20, 0.9) 90%);
+  background: linear-gradient(60deg, #191919 10%, #191919 90%);
   position: absolute;
   bottom: 0;
   right: 0;
+  opacity: 0.7;
   z-index: -1;
   transition: 0.3s ease-in-out;
   mix-blend-mode: multiply;
@@ -889,6 +890,7 @@ header.headerAnimate .inner {
   gap: 12px;
   align-items: center;
   justify-content: flex-end;
+  min-height: 100px;
 }
 .aboutPage .statistic .counterUp {
   font-weight: bold;
@@ -900,10 +902,12 @@ header.headerAnimate .inner {
           background-clip: text;
   -webkit-text-stroke: 1px #a7a9ac;
   font-family: "Manrope Alt", Sans-serif;
+  line-height: 100px;
 }
 @media (max-width: 768px) {
   .aboutPage .statistic .counterUp {
     font-size: 70px;
+    line-height: 70px;
   }
 }
 .aboutPage .statistic h6 {
@@ -1133,7 +1137,7 @@ header.headerAnimate .inner {
 
 .requirements {
   position: relative;
-  padding: 100px 0 100px 0;
+  padding: 80px 0 80px 0;
 }
 .requirements .requirementsTitleHeading {
   padding: 24px;
@@ -1160,7 +1164,6 @@ header.headerAnimate .inner {
   background: rgba(238, 170, 44, 0.05);
   box-shadow: 0px 0px 1px rgb(238, 170, 44);
   border-radius: 10px;
-  margin-bottom: 12px;
 }
 .requirements .requirementsBox .requirementIcon {
   background: rgb(238, 170, 44);
@@ -1426,4 +1429,193 @@ footer .group ul li:hover::before {
 }
 footer .group ul li:hover a {
   color: rgb(238, 170, 44);
+}
+
+.banner {
+  background: rgb(238, 170, 44);
+  padding-top: 140px;
+  color: #ffffff;
+}
+.banner .container {
+  display: flex;
+  gap: 8px 24px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.banner .container .text {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  flex: 1;
+  min-width: 250px;
+}
+.banner .container .image {
+  width: min(100% - 24px, 300px);
+  aspect-ratio: 2/1;
+  overflow: hidden;
+}
+.banner .container .image img {
+  margin-top: 10px;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: right bottom;
+     object-position: right bottom;
+}
+
+.accountForm {
+  padding: 60px 0;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.formGroup label {
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.formGroup label img {
+  width: 20px;
+  height: 20px;
+}
+.formGroup label i {
+  color: rgb(238, 170, 44);
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.formGroup .inputDiv {
+  position: relative;
+  border: 1px solid #d6d6d6;
+  padding: 0px 16px;
+  border-radius: 12px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.formGroup .inputDiv input {
+  width: 100%;
+  border: none;
+  background: none;
+  height: 24px;
+  min-width: 40px;
+}
+.formGroup .inputDiv span {
+  font-weight: bold;
+  color: rgb(238, 170, 44);
+}
+.formGroup .inputDiv.ltr {
+  direction: ltr;
+}
+.formGroup .inputDiv.ltr * {
+  direction: ltr;
+}
+
+.formLabel {
+  text-align: center;
+}
+.formLabel span {
+  color: rgb(238, 170, 44);
+  font-weight: bold;
+}
+
+.form-control {
+  border-radius: 12px;
+}
+
+.cardForm {
+  isolation: isolate;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 16px 32px 0 rgba(7, 28, 31, 0.1019607843);
+}
+@media (max-width: 768px) {
+  .cardForm {
+    padding: 30px 10px;
+  }
+}
+.cardForm form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cardForm .loginImg {
+  width: 100%;
+  max-height: 200px;
+  aspect-ratio: 1;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+@media (max-width: 768px) {
+  .cardForm .loginImg {
+    padding: 0 30px;
+  }
+}
+.cardForm .loginLogo {
+  padding: 4px 16px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+  position: relative;
+  flex-direction: column;
+}
+.cardForm .loginLogo img {
+  max-height: 40px;
+  -o-object-fit: contain;
+     object-fit: contain;
+  width: 100%;
+}
+.cardForm .loginLogo .back {
+  background-color: transparent;
+  padding: 4px 12px;
+  border: none;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 100px;
+  color: #191919;
+}
+@media screen and (min-width: 768px) {
+  .cardForm .loginLogo .back {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.otp {
+  direction: ltr;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.otp .otp-input {
+  min-width: 40px;
+  flex: 1;
+  height: 64px;
+  background-color: #eee;
+  border: none;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+input {
+  min-height: 48px;
+}
+input:focus {
+  box-shadow: none !important;
 }/*# sourceMappingURL=style.css.map */

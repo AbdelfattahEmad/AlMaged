@@ -619,7 +619,7 @@ header {
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 80dvh;
+      height: 90dvh;
       min-height: 600px;
       isolation: isolate;
       border-radius: 0 0 24px 24px;
@@ -628,10 +628,11 @@ header {
         content: "";
         width: 100%;
         height: 100%;
-        background: linear-gradient(60deg, $mainColor80 10%, $mainColor80 90%);
+        background: linear-gradient(60deg, $darkColor 10%, $darkColor 90%);
         position: absolute;
         bottom: 0;
         right: 0;
+        opacity: 0.7;
         z-index: -1;
         transition: 0.3s ease-in-out;
         mix-blend-mode: multiply;
@@ -860,6 +861,7 @@ header {
     gap: 12px;
     align-items: center;
     justify-content: flex-end;
+ min-height: 100px;
     .counterUp {
       font-weight: bold;
       font-size: 100px;
@@ -869,8 +871,10 @@ header {
       background-clip: text;
       -webkit-text-stroke: 1px #a7a9ac;
       font-family: "Manrope Alt", Sans-serif;
+      line-height: 100px;
       @media (max-width: 768px) {
         font-size: 70px;
+        line-height: 70px;
       }
     }
     h6 {
@@ -1104,7 +1108,7 @@ header {
 }
 .requirements {
   position: relative;
-  padding: 100px 0 100px 0;
+  padding: 80px 0 80px 0;
   .requirementsTitleHeading {
     padding: 24px;
     position: relative;
@@ -1132,7 +1136,7 @@ header {
     background: $mainColor05;
     box-shadow: 0px 0px 1px $mainColor;
     border-radius: 10px;
-    margin-bottom: 12px;
+    // margin-bottom: 12px;
     .requirementIcon {
       background: $mainColor;
       width: 48px;
@@ -1234,7 +1238,6 @@ header {
     }
   }
 }
-
 footer {
   // margin-top: 40px;
   padding: 40px 0 40px;
@@ -1405,5 +1408,176 @@ footer {
         }
       }
     }
+  }
+}
+.banner {
+  background: $mainColor;
+  padding-top: 140px;
+  color: $whiteColor;
+  .container {
+    display: flex;
+    gap: 8px 24px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    .text {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      flex: 1;
+      min-width: 250px;
+    }
+    .image {
+      width: min(100% - 24px, 300px);
+      aspect-ratio: 2/1;
+      overflow: hidden;
+      img {
+        margin-top: 10px;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: right bottom;
+      }
+    }
+  }
+}
+.accountForm {
+  padding: 60px 0;
+}
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  label {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    img {
+      width: 20px;
+      height: 20px;
+    }
+    i {
+      color: $mainColor;
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  .inputDiv {
+    position: relative;
+    border: 1px solid $lightGrayColor;
+    padding: 0px 16px;
+    border-radius: 12px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    input {
+      width: 100%;
+      border: none;
+      background: none;
+      height: 24px;
+      min-width: 40px;
+    }
+    span {
+      font-weight: bold;
+      color: $mainColor;
+    }
+    &.ltr {
+      direction: ltr;
+      * {
+        direction: ltr;
+      }
+    }
+  }
+}
+.formLabel {
+  text-align: center;
+  span {
+    color: $mainColor;
+    font-weight: bold;
+  }
+}
+.form-control {
+  border-radius: 12px;
+}
+.cardForm {
+  isolation: isolate;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: $shadow;
+  @media (max-width: 768px) {
+    padding: 30px 10px;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .loginImg {
+    width: 100%;
+    max-height: 200px;
+    aspect-ratio: 1;
+    object-fit: contain;
+    @media (max-width: 768px) {
+      padding: 0 30px;
+    }
+  }
+  .loginLogo {
+    padding: 4px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+    position: relative;
+    flex-direction: column;
+    img {
+      max-height: 40px;
+      object-fit: contain;
+      width: 100%;
+    }
+    .back {
+      background-color: transparent;
+      padding: 4px 12px;
+      border: none;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      border-radius: 100px;
+      color: $darkColor;
+      @media screen and (min-width: 768px) {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+    }
+  }
+}
+.otp {
+  direction: ltr;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 4px;
+  .otp-input {
+    min-width: 40px;
+    flex: 1;
+    height: 64px;
+    background-color: #eee;
+    border: none;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+  }
+}
+input {
+  min-height: 48px;
+  &:focus {
+    box-shadow: none !important;
   }
 }
