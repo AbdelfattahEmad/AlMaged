@@ -776,13 +776,13 @@ header {
   }
 }
 .aboutPage {
-  padding: 40px 0 40px;
+  padding: 80px 0;
   // margin-top: 100dvh;
   position: relative;
   z-index: 2;
   .title {
     font-weight: bold;
-    color: var(--mainColor);
+    color: $mainColor;
     text-transform: uppercase;
     font-family: fontBold;
     font-family: "fontBold", sans-serif;
@@ -792,11 +792,11 @@ header {
   .sectionTitle {
     font-style: italic;
     font-weight: bold;
-    color: var(--grayColor);
+    color: $grayColor;
     font-family: fontBold;
   }
   .subTitle {
-    color: var(--grayColor);
+    color: $grayColor;
   }
   .row {
     &:nth-child(2n) {
@@ -814,7 +814,7 @@ header {
       padding: 24px 16px;
     }
     .des {
-      color: var(--grayColor);
+      color: $grayColor;
     }
     ul {
       padding: 0;
@@ -842,7 +842,7 @@ header {
   .parallaxDiv {
     width: 100%;
     height: 100%;
-    transition: var(--transition);
+    transition: $transition;
     border-radius: 24px;
     overflow: hidden;
     img {
@@ -950,11 +950,11 @@ header {
     }
   }
 }
-.CountriesSection {
+.countries {
   position: relative;
   padding: 80px 0;
   background-color: $mainColor05;
-  .CountriesTitleHeading {
+  .countriesTitleHeading {
     padding: 24px;
     position: relative;
     text-align: center;
@@ -965,7 +965,7 @@ header {
       color: $mainColor;
     }
   }
-  .CountriesBlock {
+  .countriesBlock {
     padding: 20px;
     background-color: $whiteColor;
     box-shadow: 0px 0px 25px $mainColor20;
@@ -986,14 +986,14 @@ header {
         width: 500%;
         height: 500%;
       }
-      .CountriesMedia {
+      .countriesMedia {
         &:after {
           transform: translateX(-50%) translateY(-50%) scale(1);
           opacity: 1;
           box-shadow: 0px 10px 25px rgb(0 0 0 / 20%);
         }
       }
-      .CountriesContent {
+      .countriesContent {
         p {
           color: $whiteColor;
         }
@@ -1018,7 +1018,7 @@ header {
       color: $whiteColor;
       background-color: $mainColor;
       border-radius: 50%;
-      opacity: 0.04;
+      opacity: 0.05;
       z-index: -1;
       transition: 0.5s all ease;
     }
@@ -1036,7 +1036,7 @@ header {
       z-index: -1;
       transition: 0.5s all ease;
     }
-    .CountriesMedia {
+    .countriesMedia {
       width: 80px;
       height: 80px;
       display: flex;
@@ -1067,7 +1067,7 @@ header {
         object-fit: cover;
       }
     }
-    .CountriesContent {
+    .countriesContent {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1100,7 +1100,7 @@ header {
     }
   }
 }
-.requirementsSection {
+.requirements {
   position: relative;
   padding: 100px 0 100px 0;
   .requirementsTitleHeading {
@@ -1153,11 +1153,11 @@ header {
     padding: 12px;
   }
 }
-.ContactSection {
+.contact {
   background-color: $mainColor05;
   background-size: cover;
   padding: 80px 0;
-  .ContactTitleHeading {
+  .contactTitleHeading {
     padding: 24px 0;
     position: relative;
     text-wrap: balance;
@@ -1167,11 +1167,11 @@ header {
       color: $mainColor;
     }
   }
-  .ContactBlock {
-     display: flex;
-     flex-direction: column;
-     gap: 12px;
-    .ContactBox {
+  .contactBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    .contactBox {
       background-color: #fff;
       border-radius: 16px;
       padding: 20px;
@@ -1217,19 +1217,191 @@ header {
           z-index: -1;
         }
       }
-     
     }
   }
-  .ContactMap {
+  .contactMap {
     border-radius: 12px;
     width: 100%;
-     border: 4px solid $whiteColor;
+    border: 4px solid $whiteColor;
     height: 100%;
     min-height: 400px;
     iframe {
       width: 100%;
       height: 100%;
       border-radius: 12px;
+    }
+  }
+}
+
+footer {
+  // margin-top: 40px;
+  padding: 40px 0 40px;
+  position: relative;
+  background-color: $whiteColor;
+  position: relative;
+  z-index: 2;
+  // position: sticky;
+  // bottom: 0;
+  // right: 0;
+  // left: 0;
+  // width: 100%;
+  // z-index: 1;
+  // background: $linearGradient);
+  // background-size: 400%;
+  // animation: animateBg 8s linear infinite;
+  // * {
+  //   color: $whiteColor);
+  // }
+  &::after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 4px;
+    top: 0%;
+    right: 0%;
+    background: linear-gradient(90deg, $mainColor 0%, $mainColor20 33%, $mainColor 66%, $mainColor05 100%);
+    background-size: 400%;
+    animation: animateBg 8s linear infinite;
+    border-radius: 12px;
+  }
+  .logo {
+    height: 60px;
+    width: 100%;
+    object-fit: contain;
+    object-position: right;
+    margin-bottom: 16px;
+    // filter: brightness(0) invert(1);
+  }
+  .info {
+    color: $darkColor;
+  }
+  .copywriting {
+    display: flex;
+    padding: 16px 24px;
+    margin-top: 24px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background-color: $mainColor05;
+    border-radius: 24px;
+    @media screen and (max-width: 768px) {
+      justify-content: space-around;
+    }
+    .hint {
+      color: $darkColor;
+      a{
+        color: $mainColor;
+      }
+    }
+    .social {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid $mainColor;
+        background-color: transparent;
+        transition: $transition;
+        img {
+          height: 16px;
+          aspect-ratio: 1;
+          object-fit: contain;
+          transition: $transition;
+        }
+        svg {
+          height: 16px;
+          aspect-ratio: 1;
+          * {
+            transition: $transition;
+            fill: $mainColor;
+          }
+        }
+        &:hover {
+          background-color: $mainColor;
+          transform: translateY(-4px);
+          img {
+            filter: brightness(0) invert(1);
+          }
+          svg {
+            height: 16px;
+            aspect-ratio: 1;
+            * {
+              fill: $whiteColor;
+            }
+          }
+        }
+      }
+    }
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    .title {
+      font-weight: bold;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: $darkColor;
+      &::after {
+        content: "";
+        height: 3px;
+        width: 32px;
+        border-radius: 4px;
+        background: $mainColor;
+        background-size: 400%;
+        animation: animateBg 8s linear infinite;
+      }
+    }
+    ul {
+      display: flex;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+      gap: 8px;
+      li {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        position: relative;
+        min-width: 150px;
+        img {
+          width: 20px;
+          aspect-ratio: 1;
+          object-fit: contain;
+          object-position: center;
+          transition: $transition;
+        }
+        &::before {
+          content: "";
+          height: 2px;
+          width: 4px;
+          transition: $transition;
+          border-radius: 4px;
+          background: $mainColor;
+        }
+        a {
+          color: $darkColor;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        &:hover {
+          &::before {
+            width: 16px;
+          }
+          a {
+            color: $mainColor;
+          }
+        }
+      }
     }
   }
 }
