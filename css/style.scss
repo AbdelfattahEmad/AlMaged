@@ -878,14 +878,13 @@ header {
     position: relative;
     color: $whiteColor;
     height: 100%;
-
     .icon {
       position: absolute;
       left: -36px;
       top: 5px;
       width: 90px;
       height: 75px;
-      background-color: #fff;
+      background-color: $whiteColor;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -936,6 +935,152 @@ header {
       }
       background-color: #cea7d9;
       box-shadow: 0px 0px 40px rgb(206 167 217 / 70%);
+    }
+  }
+}
+.CountriesSection {
+  position: relative;
+  padding: 80px;
+  background-color: $mainColor05;
+  .CountriesTitleHeading {
+    margin-bottom: 24px;
+    position: relative;
+    text-align: center;
+    h2 {
+      margin: 0px auto;
+      font-family: "fontBold";
+      color: $mainColor;
+    }
+  }
+  .CountriesBlock {
+    padding: 30px;
+    background-color: $whiteColor;
+    box-shadow: 0px 0px 25px $mainColor20;
+    border-radius: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    z-index: 1;
+    overflow: hidden;
+    text-align: center;
+    transition: 0.5s all ease;
+    margin-bottom: 30px;
+    &:hover {
+      background-color: $mainColor;
+      &:after {
+        background-color: $whiteColor;
+        opacity: 0.1;
+        width: 500%;
+        height: 500%;
+      }
+      .CountriesMedia {
+        &:after {
+          transform: translateX(-50%) translateY(-50%) scale(1);
+          opacity: 1;
+          box-shadow: 0px 10px 25px rgb(0 0 0 / 20%);
+        }
+      }
+      .CountriesContent {
+        p {
+          color: $whiteColor;
+        }
+        a.defaultBtn {
+          &:hover {
+            color: #3c5c98 !important;
+          }
+        }
+      }
+    }
+    &:before {
+      width: 110px;
+      height: 110px;
+      position: absolute;
+      left: -60px;
+      top: -60px;
+      content: "";
+      color: $whiteColor;
+      background-color: $mainColor;
+      border-radius: 50%;
+      opacity: 0.04;
+      z-index: -1;
+      transition: 0.5s all ease;
+    }
+    &:after {
+      width: 110px;
+      height: 110px;
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      content: "";
+      background-color: $mainColor;
+      color: $whiteColor;
+      border-radius: 50%;
+      opacity: 0.04;
+      z-index: -1;
+      transition: 0.5s all ease;
+    }
+    .CountriesMedia {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      position: relative;
+      z-index: 1;
+      align-items: center;
+      justify-content: center;
+      margin: 0px auto;
+      &:after {
+        transition: 0.5s all ease;
+        width: 90px;
+        height: 90px;
+        background-color: $whiteColor;
+        border-radius: 50%;
+        transform: translateX(-50%) translateY(-50%) scale(0.1);
+        position: absolute;
+        left: 50%;
+        content: "";
+        z-index: -1;
+        top: 50%;
+        opacity: 0;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        transition: 0.5s all ease;
+        border-radius: 100px;
+        object-fit: cover;
+      }
+    }
+    .CountriesContent {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      .countContentTitle {
+        background-color: $whiteColor;
+        color: $mainColor;
+        border-radius: 10px;
+        padding: 4px 15px;
+        display: inline-block;
+      }
+
+      p {
+        margin-bottom: 0px;
+        display: block;
+        font-size: 15px;
+        color: #17171d;
+      }
+    }
+    .customBtn{
+      background-color: $mainColor;
+      color: $whiteColor;
+      border: 1px solid $whiteColor;
+      &::after{
+        background-color: $whiteColor;
+      }
+      &:hover{
+        color: $mainColor;
+      }
     }
   }
 }
