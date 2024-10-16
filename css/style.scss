@@ -1469,6 +1469,8 @@ footer {
   min-height: 100dvh;
   @media screen and (max-width: 992px) {
     padding: 12px;
+    min-height: unset;
+
   }
   .imageBG {
     flex: 1;
@@ -1484,12 +1486,12 @@ footer {
   }
   .cardForm {
     flex: 1;
-    padding: 80px 12px 40px;
+    padding: 100px 12px 40px;
     display: flex;
     justify-content: center;
     align-items: center;
     @media screen and (max-width: 992px) {
-      padding: 80px 0 40px;
+      padding: 100px 0 40px;
     }
     form {
       width: min(100%, 500px);
@@ -2725,14 +2727,17 @@ input {
               align-items: center;
               color: $darkColor;
               gap: 12px;
+              flex: 1;
+              min-width: 120px;
               .icon {
-                width: 64px;
+                width: 48px;
                 aspect-ratio: 1;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 border-radius: 100px;
                 background-color: $mainColor20;
+                margin-right: auto;
                 img {
                   width: 20px;
                   height: 20px;

@@ -1502,6 +1502,7 @@ footer .group ul li:hover a {
 @media screen and (max-width: 992px) {
   .accountForm {
     padding: 12px;
+    min-height: unset;
   }
 }
 .accountForm .imageBG {
@@ -1521,14 +1522,14 @@ footer .group ul li:hover a {
 }
 .accountForm .cardForm {
   flex: 1;
-  padding: 80px 12px 40px;
+  padding: 100px 12px 40px;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 @media screen and (max-width: 992px) {
   .accountForm .cardForm {
-    padding: 80px 0 40px;
+    padding: 100px 0 40px;
   }
 }
 .accountForm .cardForm form {
@@ -3795,15 +3796,18 @@ input:focus {
   align-items: center;
   color: #191919;
   gap: 12px;
+  flex: 1;
+  min-width: 120px;
 }
 .profile .contentProfile .orders .accordion-item .accordion-button .shortData .status .icon {
-  width: 64px;
+  width: 48px;
   aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 100px;
   background-color: rgba(238, 170, 44, 0.2);
+  margin-right: auto;
 }
 .profile .contentProfile .orders .accordion-item .accordion-button .shortData .status .icon img {
   width: 20px;
