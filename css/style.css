@@ -1922,14 +1922,15 @@ input:focus {
   border-radius: 16px;
   display: flex;
   flex-wrap: wrap;
-  gap: 24px 16px;
+  gap: 16px 16px;
 }
 .cv .info ul li {
   display: inline-flex;
   flex-direction: column;
   gap: 4px;
   border-radius: 4px;
-  min-width: 160px;
+  flex: 1;
+  min-width: 120px;
 }
 .cv .info ul li .title {
   color: #777;
