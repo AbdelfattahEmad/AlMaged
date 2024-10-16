@@ -26,7 +26,9 @@ $(document).ready(function () {
       prevEl: ".mainSlider .swiper-button-prev",
     },
   });
-
+  $(".hideSideBtn").click(function () {
+    $(".workers-section .allWorkersSide").toggleClass("showSide");
+  });
   // Spinner loader
   $(".spinerLoader").delay(500).fadeOut(300);
   // AOS delay setup

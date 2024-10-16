@@ -1,5 +1,5 @@
 $mainColor: rgb(238, 170, 44);
-$mainColor80: rgba(133, 93, 20, 0.9);
+$mainColor80: rgba(238, 170, 44, 0.8);
 $mainColor20: rgba(238, 170, 44, 0.2);
 $mainColor05: rgba(238, 170, 44, 0.05);
 $bodyBg: #eeaa2c05;
@@ -28,7 +28,7 @@ $shadow: 0 16px 32px 0 #071c1f1a;
   scroll-behavior: smooth;
   direction: rtl;
 }
-:target{
+:target {
   scroll-margin-top: 80px;
 }
 ::-webkit-scrollbar {
@@ -83,6 +83,10 @@ p {
 .row {
   margin: 0px;
 }
+.container {
+  max-width: unset;
+  width: min(100% - 12px, 1320px);
+}
 @media (max-width: 768px) {
   .container,
   .container-fluid {
@@ -132,6 +136,10 @@ input {
   min-height: 48px;
   &:focus {
     box-shadow: none;
+  }
+  &[type="radio"],
+  &[type="checkbox"] {
+    min-height: unset;
   }
 }
 .tooltip {
@@ -1010,7 +1018,7 @@ header {
         }
         a.defaultBtn {
           &:hover {
-            color: #3c5c98 !important;
+            color: $mainColor !important;
           }
         }
       }
@@ -1149,7 +1157,7 @@ header {
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      color: $whiteColor;
       border-radius: 100px;
       svg {
         width: 24px;
@@ -1183,7 +1191,7 @@ header {
     flex-direction: column;
     gap: 12px;
     .contactBox {
-      background-color: #fff;
+      background-color: $whiteColor;
       border-radius: 16px;
       padding: 20px;
       transition: $transition;
@@ -1195,7 +1203,7 @@ header {
       }
       .title {
         background-color: $mainColor;
-        color: #fff;
+        color: $whiteColor;
         font-size: 17px;
         line-height: 28px;
         padding: 5px 0px 5px 37px;
@@ -1613,18 +1621,15 @@ footer {
   }
 }
 input {
-  min-height: 48px;
   &:focus {
     box-shadow: none !important;
   }
 }
-
-
 .faqs {
   padding: 20px 0 60px;
   position: relative;
   z-index: 2;
-  .container{
+  .container {
     background-color: $mainColor20;
     padding: 24px;
     border-radius: 24px;
@@ -1634,7 +1639,7 @@ input {
   }
   .title {
     color: $mainColor;
-    font-family: 'fontBold';
+    font-family: "fontBold";
   }
   .accordion {
     padding-top: 20px;
@@ -1660,7 +1665,7 @@ input {
           background: $mainColor;
           background-size: 400%;
           animation: animateBg 5s linear infinite;
-          color: #fff;
+          color: $whiteColor;
           &::after {
             filter: brightness(0) invert(1);
           }
@@ -1670,5 +1675,439 @@ input {
         color: $darkColor;
       }
     }
+  }
+}
+.workers-section {
+  padding-top: 120px;
+  padding-bottom: 60px;
+  background: $whiteColor;
+}
+.side-bar {
+  h4 {
+    font-family: "fontBold";
+    font-size: 20px;
+    color: $darkColor;
+  }
+  background-color: #fafafa;
+  padding: 30px 20px;
+  border-radius: 10px;
+  .sidebar-filter {
+    margin-top: 30px;
+    h4 {
+      font-size: 19px;
+      font-weight: 500;
+      padding-bottom: 10px;
+      color: #17171d;
+      border-bottom: 1px solid #ddd;
+    }
+    ul {
+      li {
+        display: flex;
+        font-size: 16px;
+        margin-bottom: 20px;
+        color: #666666;
+        label {
+          display: inline-block;
+          padding-right: 15px;
+        }
+      }
+    }
+    .view-button {
+      display: flex;
+      gap: 8px;
+
+      .clear {
+        background: $whiteColor;
+        border: 1px solid $mainColor;
+        padding: 8px 20px;
+        border-radius: 8px;
+      }
+      .confirm {
+        border-radius: 8px;
+        background: $mainColor;
+        border: 1px solid $mainColor;
+        color: $whiteColor;
+        padding: 8px 20px;
+        flex: 1;
+      }
+    }
+  }
+}
+.workers-list {
+  .worker-box {
+    background-color: $mainColor05;
+    border: 1px solid $mainColor20;
+    position: relative;
+    padding: 25px 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 28px;
+
+    .worker-media {
+      width: 90px;
+      height: 90px;
+      line-height: 90px;
+      display: inline-block;
+      text-align: center;
+      background-color: $whiteColor;
+      border-radius: 10px;
+      border: 1px solid $mainColor20;
+      margin-right: 40px;
+      position: absolute;
+      top: -20px;
+      overflow: hidden;
+      img {
+        display: block;
+        border-radius: 10px;
+      }
+    }
+    .worker-content {
+      padding-top: 64px;
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      h4 {
+        font-size: 22px;
+        font-family: "fontBold";
+        color: #17171d;
+      }
+      .workerInfo {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        > * {
+          flex: 1 40%;
+        }
+        p {
+          font-size: 15px;
+          white-space: nowrap;
+        }
+      }
+      .work-details-btn {
+        color: $mainColor;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+      }
+    }
+    .worker-right-content {
+      text-align: center;
+      width: 100px;
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      .worker-age {
+        font-weight: 600;
+        color: #606062;
+        margin: 20px 0px 10px 0px;
+        font-size: 17px;
+        span {
+          color: $mainColor;
+          font-size: 18px;
+          font-weight: 600;
+          display: block;
+          text-align: center;
+        }
+      }
+    }
+  }
+}
+.cvModal {
+  padding-top: 24px;
+  .modal-content {
+    border-radius: 24px;
+    padding: 24px;
+  }
+  .closeBtn {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: 0;
+    background-color: $darkColor;
+    border: 2px solid $whiteColor;
+    border-radius: 100px;
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    transform: translate(10px, -50%);
+    i {
+      font-size: 24px;
+      color: $whiteColor;
+    }
+    svg {
+      width: 16px;
+      height: 16px;
+      * {
+        fill: $whiteColor;
+      }
+    }
+  }
+  .modal-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0;
+    padding-top: 20px;
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid $darkColor;
+      background: $whiteColor;
+      color: $darkColor;
+      border-radius: 12px;
+      padding: 8px 24px;
+    }
+    .btn.book {
+      background: $mainColor;
+      color: $whiteColor;
+      border: 1px solid $mainColor;
+    }
+  }
+}
+.cv {
+  .info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    flex: 1;
+    margin: auto;
+    width: 100%;
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 16px;
+      li {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 4px;
+        border-radius: 4px;
+        min-width: 160px;
+        .title {
+          color: #777;
+          white-space: nowrap;
+        }
+        .data {
+          color: #231f20;
+          font-weight: bold;
+          white-space: nowrap;
+          font-size: 15px;
+        }
+      }
+    }
+    .alertText {
+      color: red;
+    }
+  }
+  .mainImg {
+    img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 8px;
+      max-height: 300px;
+      background-color: #f3f3f9;
+      border-radius: 8px;
+      border: 1px solid #f3f3f9;
+      cursor: zoom-in;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+  .moreImgs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: #f3f3f9;
+    img {
+      width: 100%;
+      max-width: 70px;
+      height: 70px;
+      border-radius: 4px;
+      -o-object-fit: cover;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+  }
+}
+.hideSideBtn {
+  display: flex;
+  box-shadow: 0px -2px 12px rgba(0, 0, 0, 0.1254901961);
+  position: sticky;
+  top: 0px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  z-index: 10;
+  background-color: $whiteColor;
+  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.1254901961);
+  color: #231f20;
+  border-radius: 16px;
+  margin-bottom: 60px;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  .icon {
+    background-color: $whiteColor;
+    border: 2px solid $darkColor;
+    border-radius: 100px;
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    svg {
+      width: 16px;
+      height: 16px;
+      * {
+        fill: $darkColor;
+      }
+    }
+  }
+}
+.allWorkersSide {
+  padding: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transition: all 0.3s ease-in-out;
+  max-width: 300px;
+  border-radius: 8px;
+  .accordionItem {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 30px;
+    .accordionButton {
+      background: none !important;
+      border: none;
+      border-bottom: 1px solid #eee;
+      padding: 16px 0;
+      display: flex;
+      font-weight: bold;
+      position: relative;
+      &::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 2px;
+        background-color: $mainColor;
+        border-radius: 10px;
+        transition: all 0.3s ease-in-out;
+      }
+      .plus {
+        position: absolute;
+        left: 8px;
+        top: calc(50% - 12px);
+        width: 24px;
+        height: 24px;
+        &::before {
+          content: "";
+          position: absolute;
+          top: 50%;
+          left: 0;
+          width: 16px;
+          height: 1px;
+          background-color: $mainColor;
+          border-radius: 10px;
+          transition: all 0.3s ease-in-out;
+          background-color: $mainColor;
+        }
+        &::after {
+          content: "";
+          position: absolute;
+          top: 50%;
+          left: 0;
+          width: 16px;
+          height: 1px;
+          background-color: $mainColor;
+          border-radius: 10px;
+          transition: all 0.3s ease-in-out;
+          background-color: $mainColor;
+          transform: rotate(0deg);
+        }
+      }
+    }
+    .accordionButton.collapsed {
+      &::before {
+        width: 10px;
+      }
+      .plus {
+        &::after {
+          transform: rotate(90deg);
+        }
+      }
+    }
+    .accordionData {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 24px;
+    }
+  }
+}
+@media (min-width: 992px) {
+  .hideSideBtn {
+    display: none;
+  }
+}
+@media (max-width: 992px) {
+  .allWorkersSide {
+    position: fixed;
+    bottom: 0px;
+    right: -100%;
+    width: 100%;
+    z-index: 9999;
+    padding: 12px;
+    padding-top: 60px;
+    height: 100vh;
+    overflow: auto;
+    border-radius: 0;
+    .hideSideBtn {
+      position: fixed;
+      min-height: 60px;
+      max-width: 300px;
+      width: 100%;
+      right: -100%;
+      border-radius: 0;
+      margin: 0;
+    }
+  }
+}
+.showSide {
+  right: 0;
+  box-shadow: -1000px 0px 0 1000px rgba(35, 31, 32, 0.6705882353);
+  background: $whiteColor;
+  .hideSideBtn {
+    right: 0;
+  }
+  &::before {
+    content: "";
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0px;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.2509803922);
+    transition: all 0.3s ease-in-out;
+    z-index: -10;
   }
 }
