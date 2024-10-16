@@ -3569,4 +3569,299 @@ input:focus {
   .space {
     display: none;
   }
+}
+
+.profile {
+  padding: 120px 0 80px;
+}
+.profile .sideProfile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 24px;
+  background-color: rgba(238, 170, 44, 0.05);
+  height: 100%;
+}
+.profile .sideProfile .link {
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.profile .sideProfile .link .icon {
+  width: 48px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background-color: rgba(238, 170, 44, 0.2);
+  border-radius: 100px;
+}
+.profile .sideProfile .link .icon svg {
+  width: 20px;
+  height: 20px;
+}
+.profile .sideProfile .link .icon svg * {
+  fill: rgb(238, 170, 44);
+}
+.profile .sideProfile .link .icon img {
+  width: 20px;
+  height: 20px;
+  -o-object-fit: contain;
+     object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+.profile .sideProfile .link.active {
+  color: rgb(238, 170, 44);
+}
+.profile .sideProfile .link.active .icon {
+  background-color: rgb(238, 170, 44);
+}
+.profile .sideProfile .link.active .icon img {
+  filter: brightness(0) invert(1);
+}
+.profile .sideProfile .link.active .icon svg * {
+  fill: #ffffff;
+}
+.profile .sideProfile .link.last {
+  margin-top: auto;
+}
+@media screen and (max-width: 768px) {
+  .profile .sideProfile {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  .profile .sideProfile .link {
+    width: calc(50% - 8px);
+  }
+  .profile .sideProfile .link .icon {
+    width: 40px;
+  }
+}
+.profile .contentProfile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 24px;
+  background-color: rgba(238, 170, 44, 0.05);
+}
+.profile .contentProfile .notifications {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.profile .contentProfile .notifications .single {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-color: #191919;
+  padding: 24px;
+  border-radius: 20px;
+}
+.profile .contentProfile .notifications .single .title {
+  font-weight: bold;
+}
+.profile .contentProfile .notifications .single .time {
+  color: #d6d6d6;
+}
+.profile .contentProfile .orders {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.profile .contentProfile .orders .accordion-item {
+  background-color: #191919;
+  box-shadow: 0 16px 32px 0 rgba(7, 28, 31, 0.1019607843);
+  border: none;
+  border-radius: 24px;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button {
+  background-color: #191919;
+  border: none;
+  box-shadow: none;
+  border-radius: 24px;
+  gap: 16px;
+  padding: 24px;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button::after {
+  filter: brightness(0) invert(1);
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData {
+  display: flex;
+  gap: 24px 40px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .date,
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .orderHead .status {
+  flex: 1;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .orderHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .orderHead .line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d6d6d6;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .orderHead .line span {
+  font-weight: bold;
+  color: #ffffff;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .orderHead .line.highlight span {
+  color: rgb(238, 170, 44);
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .date {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .date .info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .date .info .icon {
+  width: 20px;
+  aspect-ratio: 1;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .date .progressBar {
+  height: 4px;
+  width: 100%;
+  background-color: rgba(238, 170, 44, 0.05);
+  border-radius: 100px;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .date .progressBar .progressLine {
+  width: 100%;
+  height: 100%;
+  background-color: rgb(238, 170, 44);
+  border-radius: 100px;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .status {
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  gap: 12px;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .status .icon {
+  width: 64px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100px;
+  background-color: rgba(238, 170, 44, 0.2);
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData .status .icon img {
+  width: 20px;
+  height: 20px;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData.shipped .date .progressBar .progressLine {
+  background-color: #b67c00;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData.shipped .status .icon {
+  background-color: rgba(182, 124, 0, 0.2);
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData.delivered .date .progressBar .progressLine {
+  background-color: #00b67c;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .shortData.delivered .status .icon {
+  background-color: rgba(0, 182, 124, 0.2);
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .checkoutTotal {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 1;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .checkoutTotal .title {
+  font-weight: bold;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button .checkoutTotal .price {
+  color: rgb(238, 170, 44);
+  font-weight: bold;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button:has(.checkoutTotal) {
+  background-color: rgba(238, 170, 44, 0.05);
+}
+.profile .contentProfile .orders .accordion-item .accordion-body {
+  border: none;
+  padding: 0 24px 24px;
+  background-color: #191919;
+  border-radius: 24px;
+}
+.profile .contentProfile .orders .accordion-item .accordion-body .info {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 8px;
+}
+.profile .contentProfile .orders .accordion-item .accordion-body .info .icon {
+  width: 20px;
+  aspect-ratio: 1;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.profile .contentProfile .orders .accordion-item .accordion-body .info .text {
+  display: flex;
+  flex-direction: column;
+  color: #d6d6d6;
+}
+.profile .contentProfile .orders .accordion-item .accordion-body .info .text span {
+  color: #ffffff;
+}
+.profile .contentProfile .orders .accordion-item .accordion-body .orderDetails {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+.profile .contentProfile .orders .accordion-item .accordion-body .orderDetails .main {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(238, 170, 44, 0.2);
+}
+.profile .contentProfile .orders .accordion-item .accordion-body .orderDetails .main .num {
+  padding: 8px;
+  background-color: rgba(238, 170, 44, 0.2);
+  border-radius: 100px;
+  color: rgb(238, 170, 44);
+  font-weight: bold;
+  font-size: 16px;
+  height: 32px;
+  width: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.profile .contentProfile .orders .accordion-item .accordion-body .orderDetails .main h6 {
+  flex: 1;
+}
+.profile .contentProfile .orders .accordion-item .accordion-body .orderDetails .main .price {
+  color: rgb(238, 170, 44);
+}
+.profile .contentProfile .orders .accordion-item .accordion-body .orderDetails .sub {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.profile .contentProfile .orders .accordion-item .accordion-body .orderDetails .sub p {
+  color: #d6d6d6;
+}
+.profile .contentProfile .orders .accordion-item .accordion-body .orderDetails .sub p span {
+  color: #ffffff;
 }/*# sourceMappingURL=style.css.map */
