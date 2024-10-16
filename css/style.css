@@ -61,6 +61,8 @@ body {
   overflow-x: hidden !important;
   width: 100vw;
   background: rgba(238, 170, 44, 0.0196078431);
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
 }
 
 body,
@@ -83,7 +85,7 @@ p {
 
 .container {
   max-width: unset;
-  width: min(100% - 12px, 1320px);
+  width: min(100% - 4px, 1320px);
 }
 
 @media (max-width: 768px) {
@@ -424,6 +426,11 @@ header {
   z-index: 1024;
   transition: 0.3s ease-in-out;
   padding: 12px;
+}
+@media print {
+  header {
+    display: none;
+  }
 }
 header .inner {
   margin: auto;
@@ -1290,6 +1297,11 @@ footer {
   position: relative;
   z-index: 2;
 }
+@media print {
+  footer {
+    display: none;
+  }
+}
 footer::after {
   position: absolute;
   content: "";
@@ -1487,6 +1499,11 @@ footer .group ul li:hover a {
   gap: 24px;
   min-height: 100dvh;
 }
+@media screen and (max-width: 992px) {
+  .accountForm {
+    padding: 12px;
+  }
+}
 .accountForm .imageBG {
   flex: 1;
 }
@@ -1504,13 +1521,23 @@ footer .group ul li:hover a {
 }
 .accountForm .cardForm {
   flex: 1;
-  padding: 80px 12px;
+  padding: 80px 12px 40px;
   display: flex;
   justify-content: center;
   align-items: center;
 }
+@media screen and (max-width: 992px) {
+  .accountForm .cardForm {
+    padding: 80px 0 40px;
+  }
+}
 .accountForm .cardForm form {
-  width: min(100% - 24px, 600px);
+  width: min(100%, 500px);
+}
+@media screen and (max-width: 992px) {
+  .accountForm .cardForm form {
+    padding: 12px;
+  }
 }
 
 .formGroup {
@@ -1771,8 +1798,8 @@ input:focus {
   background-color: rgba(238, 170, 44, 0.05);
   border: 1px solid rgba(238, 170, 44, 0.2);
   position: relative;
-  padding: 25px 20px;
-  border-radius: 10px;
+  padding: 24px 16px 12px;
+  border-radius: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1821,6 +1848,25 @@ input:focus {
 .workers-list .worker-box .worker-content .workerInfo p {
   font-size: 15px;
   white-space: nowrap;
+}
+.workers-list .worker-box .worker-content .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background-color: rgba(238, 170, 44, 0.2);
+  border-radius: 20px;
+  padding: 8px;
+}
+.workers-list .worker-box .worker-content .actions .btn {
+  flex: 1;
+  padding: 8px 20px;
+  white-space: nowrap;
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+.workers-list .worker-box .worker-content .actions .btn.active, .workers-list .worker-box .worker-content .actions .btn:hover {
+  background-color: rgb(238, 170, 44);
+  color: #ffffff;
 }
 .workers-list .worker-box .worker-content .work-details-btn {
   color: rgb(238, 170, 44);
@@ -2141,4 +2187,1386 @@ input:focus {
   background-color: rgba(255, 255, 255, 0.2509803922);
   transition: all 0.3s ease-in-out;
   z-index: -10;
+}
+
+.cvPage {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  gap: 12px;
+  min-height: 100vh;
+  margin: auto;
+  background-color: #ffffff;
+  isolation: isolate;
+  width: 210mm;
+  padding: 0 20px;
+  margin: auto;
+}
+.cvPage .title,
+.cvPage .languages .title {
+  text-transform: uppercase;
+  color: #191919;
+  font-family: "fontBold";
+}
+.cvPage .languages .title {
+  color: #191919;
+}
+.cvPage .sub {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #d9bd2e;
+  padding-bottom: 24px;
+  gap: 4px;
+}
+.cvPage .sub .title {
+  color: #777;
+  font-family: "fontRegular";
+}
+.cvPage .sub .dis {
+  font-weight: bold;
+  font-size: 18px;
+  color: #191919;
+}
+.cvPage .imageCol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 200px;
+}
+.cvPage .imageCol::before {
+  content: "";
+  width: 100%;
+  min-height: 120px;
+  background-color: rgba(238, 170, 44, 0.2);
+  display: flex;
+  border-radius: 0 0 5000px 5000px;
+}
+.cvPage .imageCol .mainInfo {
+  flex: 1;
+  background-color: rgba(238, 170, 44, 0.2);
+  border-radius: 5000px 5000px 0 0;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 24px;
+  padding: 120px 24px 24px;
+}
+.cvPage .imageCol .image {
+  display: flex;
+  border-radius: 100%;
+  width: 200px;
+  height: 200px;
+  margin: -70px auto;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1882352941);
+  background-color: #ffffff;
+}
+.cvPage .imageCol .image::before, .cvPage .imageCol .image::after {
+  content: "";
+  display: flex;
+  border-radius: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.cvPage .imageCol .image::before {
+  width: 110%;
+  height: 110%;
+  border: 2px solid rgb(238, 170, 44);
+}
+.cvPage .imageCol .image::after {
+  width: 93%;
+  height: 93%;
+  border: 2px solid rgba(238, 170, 44, 0.2);
+}
+.cvPage .imageCol .image img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  -o-object-position: top;
+  object-position: top;
+  border-radius: 100%;
+}
+.cvPage .imageCol .logo {
+  margin-top: auto;
+  width: 100%;
+  height: 80px;
+  padding: 12px 8px 8px;
+}
+.cvPage .imageCol .logo img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.cvPage .informationCol {
+  flex: 2;
+  padding: 100px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  position: relative;
+}
+.cvPage .informationCol::before {
+  content: "";
+  width: 40px;
+  height: 50px;
+  display: flex;
+  border-radius: 100px 100px 0 0;
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  background-color: rgb(238, 170, 44);
+}
+.cvPage .informationCol .name {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.cvPage .informationCol .name h1 {
+  color: rgb(238, 170, 44);
+  font-weight: bold;
+}
+.cvPage .informationCol .category {
+  display: flex;
+  flex-direction: column;
+}
+.cvPage .informationCol .category .title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cvPage .informationCol .category .title span {
+  padding: 8px 0 8px 24px;
+}
+.cvPage .informationCol .category .title::before, .cvPage .informationCol .category .title::after {
+  content: "";
+  display: flex;
+  background-color: rgb(238, 170, 44);
+}
+.cvPage .informationCol .category .title::before {
+  width: 20px;
+  height: 40px;
+  border-radius: 100px 0 0 100px;
+}
+.cvPage .informationCol .category .title::after {
+  height: 2px;
+  flex: 1;
+  border-radius: 10px;
+}
+.cvPage .informationCol .category .innerInfo {
+  display: flex;
+  padding-top: 12px;
+  padding-bottom: 8px;
+}
+.cvPage .informationCol .category .innerInfo .infoRow {
+  position: relative;
+  padding-right: 30px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cvPage .informationCol .category .innerInfo .infoRow::before {
+  content: "";
+  width: 2px;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background-color: #eee;
+  border-radius: 10px;
+}
+.cvPage .informationCol .category .innerInfo .infoRow:last-child::before {
+  display: none;
+}
+.cvPage .informationCol .category .innerInfo .infoRow .data {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cvPage .informationCol .category .innerInfo .infoRow .data .innerTitle {
+  color: #777;
+}
+.cvPage .informationCol .category .innerInfo .infoRow .data .innerData {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: bold;
+}
+.cvPage .informationCol .category .passportData {
+  padding-top: 24px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  height: -moz-max-content;
+  height: max-content;
+}
+.cvPage .informationCol .category .passportData .data {
+  flex: 1;
+  padding: 12px 24px;
+  background-color: #e1e1e1;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  white-space: nowrap;
+}
+.cvPage .informationCol .category .passportData .data h6 {
+  color: #777;
+}
+.cvPage .informationCol .category table {
+  width: 100%;
+}
+.cvPage .informationCol .category table td,
+.cvPage .informationCol .category table th {
+  padding: 8px 12px;
+  border: 1px solid #e1e1e1;
+}
+.cvPage .shape1 {
+  position: absolute;
+  top: -40px;
+  left: -70px;
+  width: 80%;
+  height: 130px;
+  z-index: -1;
+  background-color: #e1e1e1;
+  -webkit-clip-path: ellipse(61% 58% at 46% 19%);
+          clip-path: ellipse(61% 58% at 46% 19%);
+  transform: rotate(-4deg);
+}
+.cvPage #btnSave {
+  padding: 10px 30px;
+  font-size: 18px;
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.cvPage .languages {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.cvPage .languages .Percentages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cvPage .languages .Percentages .percentDiv {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.cvPage .languages .Percentages .percentDiv h5 {
+  color: #191919;
+}
+.cvPage .percent {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  overflow: hidden;
+}
+.cvPage .percent .percentNum {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 100%;
+  background-color: rgba(238, 170, 44, 0.2);
+  transform: translateX(-50%) translateY(-50%);
+  font-size: 20px !important;
+  font-weight: bold;
+}
+.cvPage .percent .percentNum span {
+  font-weight: normal;
+  color: #777;
+  font-size: 12px !important;
+}
+.cvPage .percent .slice {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 100px, 100px, 50px);
+}
+.cvPage .percent .bar {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(0deg);
+}
+.cvPage .percent.p51 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p51 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p51 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p52 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p52 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p52 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p53 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p53 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p53 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p54 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p54 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p54 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p55 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p55 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p55 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p56 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p56 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p56 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p57 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p57 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p57 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p58 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p58 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p58 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p59 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p59 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p59 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p60 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p60 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p60 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p61 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p61 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p61 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p62 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p62 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p62 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p63 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p63 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p63 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p64 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p64 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p64 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p65 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p65 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p65 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p66 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p66 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p66 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p67 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p67 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p67 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p68 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p68 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p68 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p69 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p69 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p69 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p70 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p70 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p70 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p71 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p71 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p71 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p72 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p72 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p72 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p73 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p73 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p73 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p74 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p74 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p74 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p75 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p75 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p75 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p76 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p76 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p76 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p77 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p77 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p77 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p78 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p78 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p78 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p79 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p79 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p79 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p80 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p80 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p80 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p81 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p81 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p81 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p82 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p82 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p82 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p83 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p83 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p83 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p84 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p84 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p84 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p85 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p85 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p85 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p86 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p86 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p86 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p87 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p87 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p87 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p88 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p88 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p88 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p89 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p89 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p89 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p90 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p90 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p90 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p91 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p91 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p91 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p92 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p92 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p92 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p93 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p93 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p93 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p94 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p94 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p94 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p95 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p95 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p95 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p96 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p96 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p96 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p97 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p97 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p97 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p98 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p98 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p98 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p99 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p99 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p99 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p100 .slice {
+  clip: rect(auto, auto, auto, auto);
+}
+.cvPage .percent.p100 .bar:after {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p100 .fill {
+  position: absolute;
+  border: 4px solid rgb(238, 170, 44);
+  width: 100px;
+  height: 100px;
+  clip: rect(0px, 50px, 100px, 0px);
+  border-radius: 50%;
+  transform: rotate(180deg);
+}
+.cvPage .percent.p1 .bar {
+  transform: rotate(3.6deg);
+}
+.cvPage .percent.p2 .bar {
+  transform: rotate(7.2deg);
+}
+.cvPage .percent.p3 .bar {
+  transform: rotate(10.8deg);
+}
+.cvPage .percent.p4 .bar {
+  transform: rotate(14.4deg);
+}
+.cvPage .percent.p5 .bar {
+  transform: rotate(18deg);
+}
+.cvPage .percent.p6 .bar {
+  transform: rotate(21.6deg);
+}
+.cvPage .percent.p7 .bar {
+  transform: rotate(25.2deg);
+}
+.cvPage .percent.p8 .bar {
+  transform: rotate(28.8deg);
+}
+.cvPage .percent.p9 .bar {
+  transform: rotate(32.4deg);
+}
+.cvPage .percent.p10 .bar {
+  transform: rotate(36deg);
+}
+.cvPage .percent.p11 .bar {
+  transform: rotate(39.6deg);
+}
+.cvPage .percent.p12 .bar {
+  transform: rotate(43.2deg);
+}
+.cvPage .percent.p13 .bar {
+  transform: rotate(46.8deg);
+}
+.cvPage .percent.p14 .bar {
+  transform: rotate(50.4deg);
+}
+.cvPage .percent.p15 .bar {
+  transform: rotate(54deg);
+}
+.cvPage .percent.p16 .bar {
+  transform: rotate(57.6deg);
+}
+.cvPage .percent.p17 .bar {
+  transform: rotate(61.2deg);
+}
+.cvPage .percent.p18 .bar {
+  transform: rotate(64.8deg);
+}
+.cvPage .percent.p19 .bar {
+  transform: rotate(68.4deg);
+}
+.cvPage .percent.p20 .bar {
+  transform: rotate(72deg);
+}
+.cvPage .percent.p21 .bar {
+  transform: rotate(75.6deg);
+}
+.cvPage .percent.p22 .bar {
+  transform: rotate(79.2deg);
+}
+.cvPage .percent.p23 .bar {
+  transform: rotate(82.8deg);
+}
+.cvPage .percent.p24 .bar {
+  transform: rotate(86.4deg);
+}
+.cvPage .percent.p25 .bar {
+  transform: rotate(90deg);
+}
+.cvPage .percent.p26 .bar {
+  transform: rotate(93.6deg);
+}
+.cvPage .percent.p27 .bar {
+  transform: rotate(97.2deg);
+}
+.cvPage .percent.p28 .bar {
+  transform: rotate(100.8deg);
+}
+.cvPage .percent.p29 .bar {
+  transform: rotate(104.4deg);
+}
+.cvPage .percent.p30 .bar {
+  transform: rotate(108deg);
+}
+.cvPage .percent.p31 .bar {
+  transform: rotate(111.6deg);
+}
+.cvPage .percent.p32 .bar {
+  transform: rotate(115.2deg);
+}
+.cvPage .percent.p33 .bar {
+  transform: rotate(118.8deg);
+}
+.cvPage .percent.p34 .bar {
+  transform: rotate(122.4deg);
+}
+.cvPage .percent.p35 .bar {
+  transform: rotate(126deg);
+}
+.cvPage .percent.p36 .bar {
+  transform: rotate(129.6deg);
+}
+.cvPage .percent.p37 .bar {
+  transform: rotate(133.2deg);
+}
+.cvPage .percent.p38 .bar {
+  transform: rotate(136.8deg);
+}
+.cvPage .percent.p39 .bar {
+  transform: rotate(140.4deg);
+}
+.cvPage .percent.p40 .bar {
+  transform: rotate(144deg);
+}
+.cvPage .percent.p41 .bar {
+  transform: rotate(147.6deg);
+}
+.cvPage .percent.p42 .bar {
+  transform: rotate(151.2deg);
+}
+.cvPage .percent.p43 .bar {
+  transform: rotate(154.8deg);
+}
+.cvPage .percent.p44 .bar {
+  transform: rotate(158.4deg);
+}
+.cvPage .percent.p45 .bar {
+  transform: rotate(162deg);
+}
+.cvPage .percent.p46 .bar {
+  transform: rotate(165.6deg);
+}
+.cvPage .percent.p47 .bar {
+  transform: rotate(169.2deg);
+}
+.cvPage .percent.p48 .bar {
+  transform: rotate(172.8deg);
+}
+.cvPage .percent.p49 .bar {
+  transform: rotate(176.4deg);
+}
+.cvPage .percent.p50 .bar {
+  transform: rotate(180deg);
+}
+.cvPage .percent.p51 .bar {
+  transform: rotate(183.6deg);
+}
+.cvPage .percent.p52 .bar {
+  transform: rotate(187.2deg);
+}
+.cvPage .percent.p53 .bar {
+  transform: rotate(190.8deg);
+}
+.cvPage .percent.p54 .bar {
+  transform: rotate(194.4deg);
+}
+.cvPage .percent.p55 .bar {
+  transform: rotate(198deg);
+}
+.cvPage .percent.p56 .bar {
+  transform: rotate(201.6deg);
+}
+.cvPage .percent.p57 .bar {
+  transform: rotate(205.2deg);
+}
+.cvPage .percent.p58 .bar {
+  transform: rotate(208.8deg);
+}
+.cvPage .percent.p59 .bar {
+  transform: rotate(212.4deg);
+}
+.cvPage .percent.p60 .bar {
+  transform: rotate(216deg);
+}
+.cvPage .percent.p61 .bar {
+  transform: rotate(219.6deg);
+}
+.cvPage .percent.p62 .bar {
+  transform: rotate(223.2deg);
+}
+.cvPage .percent.p63 .bar {
+  transform: rotate(226.8deg);
+}
+.cvPage .percent.p64 .bar {
+  transform: rotate(230.4deg);
+}
+.cvPage .percent.p65 .bar {
+  transform: rotate(234deg);
+}
+.cvPage .percent.p66 .bar {
+  transform: rotate(237.6deg);
+}
+.cvPage .percent.p67 .bar {
+  transform: rotate(241.2deg);
+}
+.cvPage .percent.p68 .bar {
+  transform: rotate(244.8deg);
+}
+.cvPage .percent.p69 .bar {
+  transform: rotate(248.4deg);
+}
+.cvPage .percent.p70 .bar {
+  transform: rotate(252deg);
+}
+.cvPage .percent.p71 .bar {
+  transform: rotate(255.6deg);
+}
+.cvPage .percent.p72 .bar {
+  transform: rotate(259.2deg);
+}
+.cvPage .percent.p73 .bar {
+  transform: rotate(262.8deg);
+}
+.cvPage .percent.p74 .bar {
+  transform: rotate(266.4deg);
+}
+.cvPage .percent.p75 .bar {
+  transform: rotate(270deg);
+}
+.cvPage .percent.p76 .bar {
+  transform: rotate(273.6deg);
+}
+.cvPage .percent.p77 .bar {
+  transform: rotate(277.2deg);
+}
+.cvPage .percent.p78 .bar {
+  transform: rotate(280.8deg);
+}
+.cvPage .percent.p79 .bar {
+  transform: rotate(284.4deg);
+}
+.cvPage .percent.p80 .bar {
+  transform: rotate(288deg);
+}
+.cvPage .percent.p81 .bar {
+  transform: rotate(291.6deg);
+}
+.cvPage .percent.p82 .bar {
+  transform: rotate(295.2deg);
+}
+.cvPage .percent.p83 .bar {
+  transform: rotate(298.8deg);
+}
+.cvPage .percent.p84 .bar {
+  transform: rotate(302.4deg);
+}
+.cvPage .percent.p85 .bar {
+  transform: rotate(306deg);
+}
+.cvPage .percent.p86 .bar {
+  transform: rotate(309.6deg);
+}
+.cvPage .percent.p87 .bar {
+  transform: rotate(313.2deg);
+}
+.cvPage .percent.p88 .bar {
+  transform: rotate(316.8deg);
+}
+.cvPage .percent.p89 .bar {
+  transform: rotate(320.4deg);
+}
+.cvPage .percent.p90 .bar {
+  transform: rotate(324deg);
+}
+.cvPage .percent.p91 .bar {
+  transform: rotate(327.6deg);
+}
+.cvPage .percent.p92 .bar {
+  transform: rotate(331.2deg);
+}
+.cvPage .percent.p93 .bar {
+  transform: rotate(334.8deg);
+}
+.cvPage .percent.p94 .bar {
+  transform: rotate(338.4deg);
+}
+.cvPage .percent.p95 .bar {
+  transform: rotate(342deg);
+}
+.cvPage .percent.p96 .bar {
+  transform: rotate(345.6deg);
+}
+.cvPage .percent.p97 .bar {
+  transform: rotate(349.2deg);
+}
+.cvPage .percent.p98 .bar {
+  transform: rotate(352.8deg);
+}
+.cvPage .percent.p99 .bar {
+  transform: rotate(356.4deg);
+}
+.cvPage .percent.p100 .bar {
+  transform: rotate(360deg);
+}
+
+.space {
+  height: 70px;
+  display: block;
+}
+@media print {
+  .space {
+    display: none;
+  }
 }/*# sourceMappingURL=style.css.map */

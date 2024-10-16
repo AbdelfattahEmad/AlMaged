@@ -66,6 +66,8 @@ body {
   overflow-x: hidden !important;
   width: 100vw;
   background: $bodyBg;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
 }
 body,
 a,
@@ -85,7 +87,7 @@ p {
 }
 .container {
   max-width: unset;
-  width: min(100% - 12px, 1320px);
+  width: min(100% - 4px, 1320px);
 }
 @media (max-width: 768px) {
   .container,
@@ -403,6 +405,9 @@ header {
   z-index: 1024;
   transition: $transition;
   padding: 12px;
+  @media print {
+    display: none;
+  }
   .inner {
     margin: auto;
     display: flex;
@@ -1258,13 +1263,16 @@ footer {
   background-color: $whiteColor;
   position: relative;
   z-index: 2;
+  @media print {
+    display: none;
+  }
   // position: sticky;
   // bottom: 0;
   // right: 0;
   // left: 0;
   // width: 100%;
   // z-index: 1;
-  // background: $mainColor);
+  // background: $mainColor;
   // background-size: 400%;
   // animation: animateBg 8s linear infinite;
   // * {
@@ -1459,6 +1467,9 @@ footer {
   height: 100%;
   gap: 24px;
   min-height: 100dvh;
+  @media screen and (max-width: 992px) {
+    padding: 12px;
+  }
   .imageBG {
     flex: 1;
     @media screen and (max-width: 992px) {
@@ -1473,12 +1484,18 @@ footer {
   }
   .cardForm {
     flex: 1;
-    padding: 80px 12px;
+    padding: 80px 12px 40px;
     display: flex;
     justify-content: center;
     align-items: center;
+    @media screen and (max-width: 992px) {
+      padding: 80px 0 40px;
+    }
     form {
-      width: min(100% - 24px, 600px);
+      width: min(100%, 500px);
+      @media screen and (max-width: 992px) {
+        padding: 12px;
+      }
     }
   }
 }
@@ -1738,8 +1755,8 @@ input {
     background-color: $mainColor05;
     border: 1px solid $mainColor20;
     position: relative;
-    padding: 25px 20px;
-    border-radius: 10px;
+    padding: 24px 16px 12px;
+    border-radius: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1786,6 +1803,26 @@ input {
         p {
           font-size: 15px;
           white-space: nowrap;
+        }
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        background-color: $mainColor20;
+        border-radius: 20px;
+        padding: 8px;
+        .btn {
+          flex: 1;
+          padding: 8px 20px;
+          white-space: nowrap;
+          border-radius: 16px;
+          background-color: $whiteColor;
+          &.active,
+          &:hover {
+            background-color: $mainColor;
+            color: $whiteColor;
+          }
         }
       }
       .work-details-btn {
@@ -2110,5 +2147,363 @@ input {
     background-color: rgba(255, 255, 255, 0.2509803922);
     transition: all 0.3s ease-in-out;
     z-index: -10;
+  }
+}
+
+.cvPage {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  gap: 12px;
+  min-height: 100vh;
+  margin: auto;
+  background-color: $whiteColor;
+  isolation: isolate;
+  width: 210mm;
+  padding: 0 20px;
+  margin: auto;
+  .title,
+  .languages .title {
+    text-transform: uppercase;
+    color: $darkColor;
+    font-family: "fontBold";
+  }
+  .languages .title {
+    color: $darkColor;
+  }
+  .sub {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid #d9bd2e;
+    padding-bottom: 24px;
+    gap: 4px;
+    .title {
+      color: $grayColor;
+      font-family: "fontRegular";
+    }
+    .dis {
+      font-weight: bold;
+      font-size: 18px;
+      color: $darkColor;
+    }
+  }
+  .imageCol {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 200px;
+    &::before {
+      content: "";
+      width: 100%;
+      min-height: 120px;
+      background-color: $mainColor20;
+      display: flex;
+      border-radius: 0 0 5000px 5000px;
+    }
+    .mainInfo {
+      flex: 1;
+      background-color: $mainColor20;
+      border-radius: 5000px 5000px 0 0;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      gap: 24px;
+      padding: 120px 24px 24px;
+    }
+    .image {
+      display: flex;
+      border-radius: 100%;
+      width: 200px;
+      height: 200px;
+      margin: -70px auto;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1882352941);
+      background-color: $whiteColor;
+      &::before,
+      &::after {
+        content: "";
+        display: flex;
+        border-radius: 100%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      &::before {
+        width: 110%;
+        height: 110%;
+        border: 2px solid $mainColor;
+      }
+      &::after {
+        width: 93%;
+        height: 93%;
+        border: 2px solid $mainColor20;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        -o-object-fit: cover;
+        object-fit: cover;
+        -o-object-position: top;
+        object-position: top;
+        border-radius: 100%;
+      }
+    }
+    .logo{
+      margin-top: auto;
+      width: 100%;
+      height: 80px;
+      padding: 12px 8px 8px;
+      img{
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+  }
+  .informationCol {
+    flex: 2;
+    padding: 100px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    position: relative;
+    &::before {
+      content: "";
+      width: 40px;
+      height: 50px;
+      display: flex;
+      border-radius: 100px 100px 0 0;
+      position: absolute;
+      bottom: 0;
+      left: 20px;
+      background-color: $mainColor;
+    }
+    .name {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      h1 {
+        color: $mainColor;
+        font-weight: bold;
+      }
+     
+    }
+    .category {
+      display: flex;
+      flex-direction: column;
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        span {
+          padding: 8px 0 8px 24px;
+        }
+        &::before,
+        &::after {
+          content: "";
+          display: flex;
+          background-color: $mainColor;
+        }
+        &::before {
+          width: 20px;
+          height: 40px;
+          border-radius: 100px 0 0 100px;
+        }
+        &::after {
+          height: 2px;
+          flex: 1;
+          border-radius: 10px;
+        }
+      }
+      .innerInfo {
+        display: flex;
+        padding-top: 12px;
+        padding-bottom: 8px;
+        .infoRow {
+          position: relative;
+          padding-right: 30px;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          &::before {
+            content: "";
+            width: 2px;
+            height: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+            background-color: #eee;
+            border-radius: 10px;
+          }
+          &:last-child::before {
+            display: none;
+          }
+          .data {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            .innerTitle {
+              color: #777;
+            }
+            .innerData {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              flex-wrap: wrap;
+              font-weight: bold;
+            }
+          }
+        }
+      }
+      .passportData {
+        padding-top: 24px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        height: -moz-max-content;
+        height: max-content;
+        .data {
+          flex: 1;
+          padding: 12px 24px;
+          background-color: $lightBorderColor;
+          border-radius: 8px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          white-space: nowrap;
+          h6 {
+            color: #777;
+          }
+        }
+      }
+      table{
+        width: 100%;
+        td,
+        th{
+          padding: 8px 12px;
+          border: 1px solid $lightBorderColor;
+        }
+      }
+    }
+  }
+  .shape1 {
+    position: absolute;
+    top: -40px;
+    left: -70px;
+    width: 80%;
+    height: 130px;
+    z-index: -1;
+    background-color: $lightBorderColor;
+    clip-path: ellipse(61% 58% at 46% 19%);
+    transform: rotate(-4deg);
+  }
+  #btnSave {
+    padding: 10px 30px;
+    font-size: 18px;
+    background-color: #4caf50;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .languages {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    .Percentages {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      .percentDiv {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        h5 {
+          color: $darkColor;
+        }
+      }
+    }
+  }
+  $PercentSize: 100px;
+  .percent {
+    position: relative;
+    width: $PercentSize;
+    height: $PercentSize;
+    overflow: hidden;
+    .percentNum {
+      position: absolute;
+      width: calc($PercentSize * 0.8);
+      height: calc($PercentSize * 0.8);
+      z-index: 1;
+      left: 50%;
+      top: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 100%;
+      background-color: $mainColor20;
+      transform: translateX(-50%) translateY(-50%);
+      font-size: calc($PercentSize * 0.2) !important;
+      font-weight: bold;
+      span {
+        font-weight: normal;
+        color: #777;
+        font-size: calc($PercentSize * 0.12) !important;
+      }
+    }
+    // the slice (mask)
+    .slice {
+      position: absolute;
+      width: $PercentSize;
+      height: $PercentSize;
+      clip: rect(0px, $PercentSize, $PercentSize, calc($PercentSize / 2));
+    }
+    // circle to show the status
+    .bar {
+      position: absolute;
+      border: calc($PercentSize * 0.04) solid $mainColor;
+      width: $PercentSize;
+      height: $PercentSize;
+      clip: rect(0px, calc($PercentSize / 2), $PercentSize, 0px);
+      border-radius: 50%;
+      transform: rotate(0deg);
+    }
+    // loop to create all needed elements automatically
+    @for $j from 51 through 100 {
+      &.p#{$j} .slice {
+        clip: rect(auto, auto, auto, auto);
+      }
+      &.p#{$j} .bar:after {
+        transform: rotate(180deg);
+      }
+      &.p#{$j} .fill {
+        position: absolute;
+        border: calc($PercentSize * 0.04) solid $mainColor;
+        width: $PercentSize;
+        height: $PercentSize;
+        clip: rect(0px, calc($PercentSize / 2), $PercentSize, 0px);
+        border-radius: 50%;
+        transform: rotate(180deg);
+      }
+    }
+    // loop to rotate all 100 circles
+    @for $j from 1 through 100 {
+      &.p#{$j} .bar {
+        transform: rotate((360/100 * $j) + deg);
+      }
+    }
+  }
+}
+
+.space {
+  height: 70px;
+  display: block;
+  @media print {
+    display: none;
   }
 }
