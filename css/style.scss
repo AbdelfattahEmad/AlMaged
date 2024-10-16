@@ -152,7 +152,7 @@ input {
   }
 }
 content {
-  min-height: calc(100dvh - 335px);
+  min-height: calc(100dvh - 334px);
   display: flex;
   flex-direction: column;
 }
@@ -1749,109 +1749,117 @@ input {
     }
   }
 }
-.workers-list {
-  .worker-box {
-    background-color: $mainColor05;
+
+.worker-box {
+  background-color: $mainColor05;
+  border: 1px solid $mainColor20;
+  position: relative;
+  padding: 24px 16px 12px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 28px;
+  .worker-media {
+    width: 90px;
+    height: 90px;
+    line-height: 90px;
+    display: inline-block;
+    text-align: center;
+    background-color: $whiteColor;
+    border-radius: 10px;
     border: 1px solid $mainColor20;
-    position: relative;
-    padding: 24px 16px 12px;
-    border-radius: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-top: 28px;
-    .worker-media {
-      width: 90px;
-      height: 90px;
-      line-height: 90px;
-      display: inline-block;
-      text-align: center;
-      background-color: $whiteColor;
+    margin-right: 40px;
+    position: absolute;
+    top: -20px;
+    overflow: hidden;
+    img {
+      display: block;
       border-radius: 10px;
-      border: 1px solid $mainColor20;
-      margin-right: 40px;
-      position: absolute;
-      top: -20px;
-      overflow: hidden;
-      img {
-        display: block;
-        border-radius: 10px;
-      }
     }
-    .worker-content {
-      padding-top: 64px;
-      position: relative;
-      width: 100%;
+  }
+  .worker-content {
+    padding-top: 64px;
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    h4 {
+      font-size: 22px;
+      font-family: "fontBold";
+      color: #17171d;
+    }
+    .workerInfo {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      h4 {
-        font-size: 22px;
-        font-family: "fontBold";
-        color: #17171d;
+      flex-wrap: wrap;
+      gap: 4px;
+      > * {
+        flex: 1 40%;
       }
-      .workerInfo {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-        > * {
-          flex: 1 40%;
-        }
-        p {
-          font-size: 15px;
-          white-space: nowrap;
-        }
-      }
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        background-color: $mainColor20;
-        border-radius: 20px;
-        padding: 8px;
-        .btn {
-          flex: 1;
-          padding: 8px 20px;
-          white-space: nowrap;
-          border-radius: 16px;
-          background-color: $whiteColor;
-          &.active,
-          &:hover {
-            background-color: $mainColor;
-            color: $whiteColor;
-          }
-        }
-      }
-      .work-details-btn {
-        color: $mainColor;
-        font-weight: 600;
+      p {
         font-size: 15px;
-        cursor: pointer;
+        white-space: nowrap;
       }
     }
-    .worker-right-content {
-      text-align: center;
-      width: 100px;
-      position: absolute;
-      left: 10px;
-      top: 10px;
-      .worker-age {
-        font-weight: 600;
-        color: #606062;
-        margin: 20px 0px 10px 0px;
-        font-size: 17px;
-        span {
-          color: $mainColor;
-          font-size: 18px;
-          font-weight: 600;
-          display: block;
-          text-align: center;
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background-color: $mainColor20;
+      border-radius: 20px;
+      padding: 8px;
+      > * {
+        flex: 1;
+
+      }
+      .btn {
+        padding: 8px 20px;
+        width: 100%;
+        white-space: nowrap;
+        border-radius: 16px;
+        background-color: $whiteColor;
+        &.active,
+        &:hover {
+          background-color: $mainColor;
+          color: $whiteColor;
         }
+        &.btn-dark {
+          background-color: $darkColor;
+          color: $whiteColor;
+        }
+      }
+    }
+    .work-details-btn {
+      color: $mainColor;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+  }
+  .worker-right-content {
+    text-align: center;
+    width: 100px;
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    .worker-age {
+      font-weight: 600;
+      color: #606062;
+      margin: 20px 0px 10px 0px;
+      font-size: 17px;
+      span {
+        color: $mainColor;
+        font-size: 18px;
+        font-weight: 600;
+        display: block;
+        text-align: center;
       }
     }
   }
 }
+
 .cvModal {
   padding-top: 24px;
   .modal-content {
@@ -2504,14 +2512,49 @@ input {
 }
 .profile {
   padding: 120px 0 80px;
+  .userInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 24px;
+    border-radius: 24px;
+    background-color: $whiteColor;
+    box-shadow: $shadow;
+    margin-bottom: 24px;
+    position: relative;
+    .name {
+      font-family: "fontBold";
+    }
+    .phone {
+      color: $grayColor;
+    }
+    .icon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 48px;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      cursor: pointer;
+      svg {
+        width: 20px;
+        height: 20px;
+        * {
+          fill: red;
+        }
+      }
+    }
+  }
   .sideProfile {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 24px;
+    padding: 12px;
     border-radius: 24px;
     background-color: $mainColor05;
-    height: 100%;
     .link {
       padding: 4px;
       display: flex;
@@ -2574,9 +2617,12 @@ input {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 24px;
+    padding: 12px;
     border-radius: 24px;
-    background-color: $mainColor05;
+    background-color: #fafafa;
+    @media screen and (max-width: 768px) {
+      padding: 8px;
+    }
 
     .notifications {
       display: flex;
@@ -2586,14 +2632,14 @@ input {
         display: flex;
         flex-direction: column;
         gap: 4px;
-        background-color: $darkColor;
+        background-color: $whiteColor;
         padding: 24px;
         border-radius: 20px;
         .title {
           font-weight: bold;
         }
         .time {
-          color: $lightGrayColor;
+          color: $grayColor;
         }
       }
     }
@@ -2602,41 +2648,36 @@ input {
       flex-direction: column;
       gap: 16px;
       .accordion-item {
-        background-color: $darkColor;
-        box-shadow: $shadow;
+        background-color: $whiteColor;
         border: none;
         border-radius: 24px;
         .accordion-button {
-          background-color: $darkColor;
+          background-color: $whiteColor;
           border: none;
           box-shadow: none;
           border-radius: 24px;
           gap: 16px;
           padding: 24px;
-          &::after {
-            filter: brightness(0) invert(1);
-          }
+
           .shortData {
             display: flex;
             gap: 24px 40px;
             width: 100%;
             flex-wrap: wrap;
-            .date,
-            .orderHead .status {
-              flex: 1;
-            }
+
             .orderHead {
               display: flex;
               flex-direction: column;
+              justify-content: space-around;
               gap: 4px;
               .line {
                 display: flex;
                 align-items: center;
                 gap: 8px;
-                color: $lightGrayColor;
+                color: $grayColor;
                 span {
                   font-weight: bold;
-                  color: $whiteColor;
+                  color: $darkColor;
                 }
                 &.highlight {
                   span {
@@ -2649,15 +2690,21 @@ input {
               display: flex;
               flex-wrap: wrap;
               gap: 8px 24px;
+              flex: 1;
+              min-width: 150px;
               .info {
                 display: flex;
                 align-items: center;
                 gap: 8px;
-                color: $whiteColor;
+                color: $darkColor;
                 .icon {
-                  width: 20px;
-                  aspect-ratio: 1;
-                  object-fit: contain;
+                  svg {
+                    width: 20px;
+                    height: 20px;
+                    * {
+                      fill: $mainColor;
+                    }
+                  }
                 }
               }
               .progressBar {
@@ -2676,7 +2723,7 @@ input {
             .status {
               display: flex;
               align-items: center;
-              color: $whiteColor;
+              color: $darkColor;
               gap: 12px;
               .icon {
                 width: 64px;
@@ -2691,15 +2738,42 @@ input {
                   height: 20px;
                   object-fit: contain;
                 }
+                svg {
+                  width: 20px;
+                  height: 20px;
+                  * {
+                    fill: $mainColor;
+                  }
+                }
+              }
+            }
+            &.sent {
+              .date .progressBar .progressLine {
+                background-color: #007cb6;
+              }
+              .status {
+                .icon {
+                  background-color: #007cb633;
+                  svg {
+                    * {
+                      fill: #007cb6;
+                    }
+                  }
+                }
               }
             }
             &.shipped {
               .date .progressBar .progressLine {
-                background-color: #b67c00;
+                background-color: #ffae00;
               }
               .status {
                 .icon {
-                  background-color: #b67c0033;
+                  background-color: #ffae0033;
+                  svg {
+                    * {
+                      fill: #ffae00;
+                    }
+                  }
                 }
               }
             }
@@ -2710,94 +2784,38 @@ input {
               .status {
                 .icon {
                   background-color: #00b67c33;
+                  svg {
+                    * {
+                      fill: #00b67c;
+                    }
+                  }
+                }
+              }
+            }
+            &.cancelled {
+              .date .progressBar .progressLine {
+                background-color: #ff0000;
+              }
+              .status {
+                .icon {
+                  background-color: #ff000033;
+                  svg {
+                    * {
+                      fill: #ff0000;
+                    }
+                  }
                 }
               }
             }
           }
-          .checkoutTotal {
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            flex: 1;
-            .title {
-              font-weight: bold;
-            }
-            .price {
-              color: $mainColor;
-              font-weight: bold;
-            }
-          }
+
           &:has(.checkoutTotal) {
             background-color: $mainColor05;
           }
         }
         .accordion-body {
           border: none;
-          padding: 0 24px 24px;
-          background-color: $darkColor;
-          border-radius: 24px;
-          .info {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-            padding: 8px;
-            .icon {
-              width: 20px;
-              aspect-ratio: 1;
-              object-fit: contain;
-            }
-            .text {
-              display: flex;
-              flex-direction: column;
-              color: $lightGrayColor;
-              span {
-                color: $whiteColor;
-              }
-            }
-          }
-          .orderDetails {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 16px;
-            gap: 8px;
-            .main {
-              display: flex;
-              gap: 16px;
-              align-items: center;
-              padding-bottom: 8px;
-              border-bottom: 1px solid$mainColor20;
-              .num {
-                padding: 8px;
-                background-color: $mainColor20;
-                border-radius: 100px;
-                color: $mainColor;
-                font-weight: bold;
-                font-size: 16px;
-                height: 32px;
-                width: 32px;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-              }
-              h6 {
-                flex: 1;
-              }
-              .price {
-                color: $mainColor;
-              }
-            }
-            .sub {
-              display: flex;
-              flex-direction: column;
-              gap: 4px;
-              p {
-                color: $lightGrayColor;
-                span {
-                  color: $whiteColor;
-                }
-              }
-            }
-          }
+         
         }
       }
     }

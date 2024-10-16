@@ -1,6 +1,6 @@
 $(document).ready(function () {
   $(window).scroll(function () {
-    $(document).scrollTop() >= 1
+    $(document).scrollTop() >= 2
       ? $("header").addClass("headerAnimate")
       : $("header").removeClass("headerAnimate");
   });
