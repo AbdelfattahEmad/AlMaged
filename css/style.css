@@ -17,6 +17,10 @@
   direction: rtl;
 }
 
+:target {
+  scroll-margin-top: 80px;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 6px;
@@ -1646,4 +1650,57 @@ input {
 }
 input:focus {
   box-shadow: none !important;
+}
+
+.faqs {
+  padding: 20px 0 60px;
+  position: relative;
+  z-index: 2;
+}
+.faqs .container {
+  background-color: rgba(238, 170, 44, 0.2);
+  padding: 24px;
+  border-radius: 24px;
+}
+.faqs .hint {
+  color: #191919;
+}
+.faqs .title {
+  color: rgb(238, 170, 44);
+  font-family: "fontBold";
+}
+.faqs .accordion {
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.faqs .accordion .accordion-item {
+  border-radius: 16px;
+  border: none;
+  background-color: #ffffff;
+}
+.faqs .accordion .accordion-item .accordion-button {
+  background: rgba(238, 170, 44, 0.05);
+  border-radius: 16px;
+  box-shadow: none;
+  font-weight: bold;
+  transition: 0.3s ease-in-out;
+  color: #191919;
+}
+.faqs .accordion .accordion-item .accordion-button::after {
+  margin-right: auto;
+  margin-left: unset;
+}
+.faqs .accordion .accordion-item .accordion-button:not(.collapsed) {
+  background: rgb(238, 170, 44);
+  background-size: 400%;
+  animation: animateBg 5s linear infinite;
+  color: #fff;
+}
+.faqs .accordion .accordion-item .accordion-button:not(.collapsed)::after {
+  filter: brightness(0) invert(1);
+}
+.faqs .accordion .accordion-item .accordion-body {
+  color: #191919;
 }/*# sourceMappingURL=style.css.map */
