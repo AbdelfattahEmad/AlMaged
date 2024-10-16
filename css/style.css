@@ -3733,6 +3733,7 @@ input:focus {
   border-radius: 24px;
   gap: 16px;
   padding: 24px;
+  position: relative;
 }
 .profile .contentProfile .orders .accordion-item .accordion-button .shortData {
   display: flex;
@@ -3797,7 +3798,7 @@ input:focus {
   color: #191919;
   gap: 12px;
   flex: 1;
-  min-width: 120px;
+  min-width: 150px;
 }
 .profile .contentProfile .orders .accordion-item .accordion-button .shortData .status .icon {
   width: 48px;
@@ -3857,6 +3858,12 @@ input:focus {
 }
 .profile .contentProfile .orders .accordion-item .accordion-button .shortData.cancelled .status .icon svg * {
   fill: #ff0000;
+}
+.profile .contentProfile .orders .accordion-item .accordion-button::after {
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% - 12px);
+  --bs-accordion-btn-icon-width: 16px;
 }
 .profile .contentProfile .orders .accordion-item .accordion-button:has(.checkoutTotal) {
   background-color: rgba(238, 170, 44, 0.05);
