@@ -68,124 +68,81 @@
         <section class="workers-section">
             <div class="container">
                 <div class="row">
-                    <div class="col-lg-3 col-md-12 p-2 rightSidebar">
+                    <div class="col-lg-12 rightSidebar">
                         <div class="side-bar">
-                            <h4> بحث متقدم </h4>
+                            <h4 class="mb-4"> بحث متقدم </h4>
+
                             <form class="allWorkersSide">
-                                <!-- hide filter in small media -->
-                                <div class="hideSideBtn">
-                                    <h4> تصفية النتائج </h4>
-                                    <span class="icon">
-                                        <svg viewBox="0 0 329.269 329">
-                                            <path
-                                                d="M194.8 164.77 323.013 36.555c8.343-8.34 8.343-21.825 0-30.164-8.34-8.34-21.825-8.34-30.164 0L164.633 134.605 36.422 6.391c-8.344-8.34-21.824-8.34-30.164 0-8.344 8.34-8.344 21.824 0 30.164l128.21 128.215L6.259 292.984c-8.344 8.34-8.344 21.825 0 30.164a21.266 21.266 0 0 0 15.082 6.25c5.46 0 10.922-2.09 15.082-6.25l128.21-128.214 128.216 128.214a21.273 21.273 0 0 0 15.082 6.25c5.46 0 10.922-2.09 15.082-6.25 8.343-8.34 8.343-21.824 0-30.164zm0 0">
-                                            </path>
-                                        </svg>
-                                    </span>
+
+                                <div class="form-group">
+                                    <label for="exampleInputEmail1"> <img src="img/sand.svg" alt=""> العمر</label>
+                                    <select class="form-select" aria-label="Default select example">
+                                        <option selected> الكل</option>
+                                        <option value="1">من 20 ل 30</option>
+                                        <option value="2">من 31 ل 40</option>
+                                        <option value="3">من 41 الي 50</option>
+                                    </select>
                                 </div>
-                                <div class="sidebar-filter">
-                                    <!-- item -->
-                                    <div class="accordionItem">
-                                        <!-- accordion Button -->
-                                        <button class="accordionButton" type="button" data-bs-toggle="collapse"
-                                            data-bs-target="#nationalityFilter">
-                                            الجنسية
-                                            <sapn class="plus"></sapn>
-                                        </button>
-                                        <!-- accordion data -->
-                                        <div id="nationalityFilter" class="collapse show">
-                                            <div class="accordionData">
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="nationality"
-                                                        id="nationality1">
-                                                    <label class="form-check-label" for="nationality1"> الهند </label>
-                                                </div>
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="nationality"
-                                                        id="nationality2">
-                                                    <label class="form-check-label" for="nationality2"> اوغندا </label>
-                                                </div>
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="nationality"
-                                                        id="nationality3">
-                                                    <label class="form-check-label" for="nationality3"> بنجلادش </label>
-                                                </div>
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="nationality"
-                                                        id="nationality4">
-                                                    <label class="form-check-label" for="nationality4">الفلبين</label>
-                                                </div>
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="nationality"
-                                                        id="nationality5">
-                                                    <label class="form-check-label" for="nationality5"> موريتانيا
-                                                    </label>
-                                                </div>
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="nationality"
-                                                        id="nationality6">
-                                                    <label class="form-check-label" for="nationality6"> جيبوتي </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- item -->
-                                    <div class="accordionItem">
-                                        <!-- accordion Button -->
-                                        <button class="accordionButton collapsed" type="button"
-                                            data-bs-toggle="collapse" data-bs-target="#jobFliter">
-                                            المهنة
-                                            <sapn class="plus"></sapn>
-                                        </button>
-                                        <!-- accordion data -->
-                                        <div id="jobFliter" class=" collapse">
-                                            <div class="accordionData">
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="job" id="job1">
-                                                    <label class="form-check-label" for="job1"> عاملة منزلية </label>
-                                                </div>
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="job" id="job2">
-                                                    <label class="form-check-label" for="job2"> سائق خاص </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- item -->
-                                    <div class="accordionItem">
-                                        <!-- accordion Button -->
-                                        <button class="accordionButton collapsed" type="button"
-                                            data-bs-toggle="collapse" data-bs-target="#ageFliter">
-                                            العمر
-                                            <sapn class="plus"></sapn>
-                                        </button>
-                                        <!-- accordion data -->
-                                        <div id="ageFliter" class=" collapse">
-                                            <div class="accordionData">
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="age" id="age1">
-                                                    <label class="form-check-label" for="age1"> من 20 الي 30 </label>
-                                                </div>
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="age" id="age2">
-                                                    <label class="form-check-label" for="age2"> من 31 الي 40 </label>
-                                                </div>
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="age" id="age3">
-                                                    <label class="form-check-label" for="age3"> من 41 الي 50 </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="control view-button">
-                                        <button class="btn clear" type="button"> اعادة تهيئة </button>
-                                        <button class="btn confirm" type="submit"> تاكيد </button>
-                                    </div>
+
+                                <div class="form-group">
+                                    <label for="exampleInputEmail1"> <img src="img/bag.svg" alt=""> المهنه </label>
+                                    <select class="form-select" aria-label="Default select example">
+                                        <option selected>الكل </option>
+                                        <option value="1">عائله منزليه</option>
+                                        <option value="2">سائق خاص</option>
+                                    </select>
                                 </div>
+
+
+
+                                <div class="form-group">
+                                    <label for="exampleInputEmail1"> <img src="img/qa3ba.svg" alt=""> الديانه</label>
+                                    <select class="form-select" aria-label="Default select example">
+                                        <option selected>الكل </option>
+                                        <option value="1">عائله منزليه</option>
+                                        <option value="2">سائق خاص</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="exampleInputEmail1"> <img src="img/star.svg" alt=""> الخبره</label>
+                                    <select class="form-select" aria-label="Default select example">
+                                        <option selected> الكل</option>
+                                        <option value="1">من 20 ل 30</option>
+                                        <option value="2">من 31 ل 40</option>
+                                        <option value="3">من 41 الي 50</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="exampleInputEmail1"> <img src="/img/flag.svg" alt="" /> الجنسيه</label>
+                                    <select class="form-select" aria-label="Default select example">
+                                        <option selected>الكل </option>
+                                        <option value="1">الهند</option>
+                                        <option value="2">اوغندا</option>
+                                        <option value="3">بنجلادش</option>
+                                        <option value="4">الفلبين</option>
+                                        <option value="5">موريتانيا</option>
+                                        <option value="6">جيبوتي</option>
+                                    </select>
+                                </div>
+
+
+
+
+
+
+
+
+
+
                             </form>
+
                         </div>
                     </div>
-                    <div class="col-lg-9 col-md-12 p-2">
+
+                    <div class="col-lg-12 col-md-12 p-2">
                         <div class="hideSideBtn">
                             <h4> تصفية النتائج </h4>
                             <span class="icon">
@@ -213,7 +170,7 @@
                                                 <p> الجنسية : الفلبين </p>
                                                 <p> المهنة : سائق خاص </p>
                                                 <p> الديانة : مسلم </p>
-                                                <p> الحالة الاجتماعية : أعزب </p>
+                                                <p> الخبره : </p>
                                             </div>
                                             <div class="actions">
                                                 <a data-fancybox="user2-CV" href="img/users/cv.png">
@@ -241,7 +198,7 @@
                                                 <p> الجنسية : الفلبين </p>
                                                 <p> المهنة : سائق خاص </p>
                                                 <p> الديانة : غير مسلم </p>
-                                                <p> الحالة الاجتماعية : أعزب </p>
+                                                <p> الخبره : </p>
                                             </div>
                                             <div class="actions">
                                                 <a data-fancybox="user3-CV" href="img/users/cv.png">
@@ -269,7 +226,7 @@
                                                 <p> الجنسية : الفلبين </p>
                                                 <p> المهنة : سائق خاص </p>
                                                 <p> الديانة : غير مسلم </p>
-                                                <p> الحالة الاجتماعية : أعزب </p>
+                                                <p> الخبره : </p>
                                             </div>
                                             <div class="actions">
                                                 <a data-fancybox="user4-CV" href="img/users/cv.png">
@@ -297,7 +254,7 @@
                                                 <p> الجنسية : الفلبين </p>
                                                 <p> المهنة : سائق خاص </p>
                                                 <p> الديانة : غير مسلم </p>
-                                                <p> الحالة الاجتماعية : أعزب </p>
+                                                <p> الخبره : </p>
                                             </div>
                                             <div class="actions">
                                                 <a data-fancybox="user5-CV" href="img/users/cv.png">
@@ -325,7 +282,7 @@
                                                 <p> الجنسية : الفلبين </p>
                                                 <p> المهنة : سائق خاص </p>
                                                 <p> الديانة : غير مسلم </p>
-                                                <p> الحالة الاجتماعية : أعزب </p>
+                                                <p> الخبره : </p>
                                             </div>
                                             <div class="actions">
                                                 <a data-fancybox="user6-CV" href="img/users/cv.png">
@@ -353,7 +310,7 @@
                                                 <p> الجنسية : الفلبين </p>
                                                 <p> المهنة : سائق خاص </p>
                                                 <p> الديانة : غير مسلم </p>
-                                                <p> الحالة الاجتماعية : أعزب </p>
+                                                <p> الخبره : </p>
                                             </div>
                                             <div class="actions">
                                                 <a data-fancybox="user7-CV" href="img/users/cv.png">

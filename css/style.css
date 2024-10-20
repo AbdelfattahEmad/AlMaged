@@ -706,7 +706,7 @@ header.headerAnimate .inner {
 .mainSlider .swiper .swiper-slide .info .sliderTitle {
   color: #ffffff;
   font-family: "fontBold";
-  font-size: 48px;
+  font-size: 35px;
   text-wrap: balance;
 }
 @media (max-width: 768px) {
@@ -982,14 +982,14 @@ header.headerAnimate .inner {
   opacity: 0.9;
 }
 .aboutServices .aboutServicesBox.skyLight {
-  background-color: #7cb5ea;
-  box-shadow: 0px 0px 40px rgba(124, 181, 234, 0.7);
+  background-color: #654321;
+  box-shadow: 0px 0px 40px rgba(237, 201, 111, 0.2);
 }
 .aboutServices .aboutServicesBox.skyLight .icon {
   box-shadow: 0px 0px 40px rgba(124, 181, 234, 0.7);
 }
 .aboutServices .aboutServicesBox.skyLight .icon svg * {
-  fill: #7cb5ea;
+  fill: #654321;
 }
 .aboutServices .aboutServicesBox.yellowLight {
   box-shadow: 0px 0px 40px rgba(234, 200, 124, 0.7);
@@ -1002,14 +1002,14 @@ header.headerAnimate .inner {
   fill: #eac87c;
 }
 .aboutServices .aboutServicesBox.pinkLight {
-  background-color: #cea7d9;
-  box-shadow: 0px 0px 40px rgba(206, 167, 217, 0.7);
+  background-color: #50c878;
+  filter: drop-shadow(0px 0px 8px rgba(150, 240, 80, 0.6));
 }
 .aboutServices .aboutServicesBox.pinkLight .icon {
-  box-shadow: 0px 0px 40px rgba(206, 167, 217, 0.7);
+  box-shadow: 0px 0px 40px rgba(206, 167, 217, 0.5);
 }
 .aboutServices .aboutServicesBox.pinkLight .icon svg * {
-  fill: #cea7d9;
+  fill: #50c878;
 }
 
 .countries {
@@ -2071,12 +2071,16 @@ input:focus {
 
 .allWorkersSide {
   padding: 0px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
   transition: all 0.3s ease-in-out;
-  max-width: 300px;
   border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.allWorkersSide label {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 8px;
 }
 .allWorkersSide .accordionItem {
   display: flex;
@@ -3870,4 +3874,168 @@ input:focus {
 }
 .profile .contentProfile .orders .accordion-item .accordion-body {
   border: none;
+}
+
+.OurServices .swiper {
+  width: 100%;
+  height: 100%;
+}
+.OurServices .swiper .swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.OurServices .swiper .swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.OurServices .swiper .swiper-button-prev {
+  color: #fff;
+  background-color: rgb(238, 170, 44);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  top: 35px;
+  z-index: 111;
+}
+.OurServices .swiper .swiper-button-prev::after {
+  font-size: 20px;
+}
+.OurServices .swiper .swiper-button-next {
+  color: #fff;
+  background-color: rgb(238, 170, 44);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  position: absolute;
+  top: 35px;
+}
+.OurServices .swiper .swiper-button-next::after {
+  font-size: 20px;
+}
+.OurServices .Card {
+  perspective: 120rem;
+  -moz-perspective: 150rem;
+  position: relative;
+  margin: 8px;
+}
+.OurServices .Card .Card_side {
+  height: 25rem;
+  transition: all 0.8s ease;
+  background-color: bisque;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.OurServices .Card .Card_side .Card_Picture {
+  background-size: cover;
+  height: 100%;
+  position: relative;
+}
+.OurServices .Card .Card_side .img_one {
+  background-image: url(/img/choose.jpg);
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.OurServices .Card .Card_side .img_two {
+  background-image: url(/img/maidc.jpg);
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.OurServices .Card .Card_side .img_three {
+  background-image: url(/img/dman.jpg);
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.OurServices .Card .Card_side .img_four {
+  background-image: url(/img/maide.jpg);
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.OurServices .Card .Card_side .img_five {
+  background-image: url(/img/maid6.jpg);
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.OurServices .Card .Card_side .img_six {
+  background-image: url(/img/rive.jpg);
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.OurServices .Card .Card_side .Heading {
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: white;
+  background-color: rgb(238, 170, 0);
+  position: absolute;
+  text-align: center;
+  bottom: 0px;
+  width: 100%;
+  font-weight: 700;
+}
+.OurServices .Card .Card_side .Details {
+  padding: 2rem;
+}
+.OurServices .Card .Card_side .Details ul {
+  list-style: none;
+  width: 80%;
+  margin: 0 auto;
+}
+.OurServices .Card .Card_side .Details ul li {
+  text-align: center;
+  font-size: 1.1rem;
+  padding: 1rem;
+}
+.OurServices .Card .Card_side .Details ul li:not(:last-child) {
+  border-bottom: 1px solid #eee;
+}
+.OurServices .Card .Front {
+  background-color: white;
+}
+.OurServices .Card .Back {
+  background-color: #fff;
+  transform: rotateY(180deg);
+  position: relative;
+}
+.OurServices .Card .Back .contnet_Back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 14px;
+}
+.OurServices .Card .Back .contnet_Back .logo {
+  width: 140px;
+}
+.OurServices .Card .Back .contnet_Back .logo img {
+  width: 100%;
+}
+.OurServices .Card .Back .contnet_Back h4 {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+.OurServices .Card .Back .contnet_Back p {
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+}
+.OurServices .Card:hover .Front {
+  transform: rotateY(180deg);
+}
+.OurServices .Card:hover .Back {
+  transform: rotateY(0);
 }/*# sourceMappingURL=style.css.map */
