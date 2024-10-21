@@ -2077,6 +2077,9 @@ input:focus {
   align-items: center;
   gap: 30px;
 }
+.allWorkersSide .form-group {
+  flex: 1;
+}
 .allWorkersSide label {
   font-weight: bold;
   font-size: 16px;
@@ -3944,41 +3947,11 @@ input:focus {
   height: 100%;
   position: relative;
 }
-.OurServices .Card .Card_side .img_one {
-  background-image: url(/img/choose.jpg);
-  -o-object-fit: cover;
-     object-fit: cover;
-}
-.OurServices .Card .Card_side .img_two {
-  background-image: url(/img/maidc.jpg);
-  -o-object-fit: cover;
-     object-fit: cover;
-}
-.OurServices .Card .Card_side .img_three {
-  background-image: url(/img/dman.jpg);
-  -o-object-fit: cover;
-     object-fit: cover;
-}
-.OurServices .Card .Card_side .img_four {
-  background-image: url(/img/maide.jpg);
-  -o-object-fit: cover;
-     object-fit: cover;
-}
-.OurServices .Card .Card_side .img_five {
-  background-image: url(/img/maid6.jpg);
-  -o-object-fit: cover;
-     object-fit: cover;
-}
-.OurServices .Card .Card_side .img_six {
-  background-image: url(/img/rive.jpg);
-  -o-object-fit: cover;
-     object-fit: cover;
-}
 .OurServices .Card .Card_side .Heading {
   font-size: 1rem;
   text-transform: uppercase;
   color: white;
-  background-color: rgb(238, 170, 0);
+  background-color: rgba(238, 170, 0, 0.5);
   position: absolute;
   text-align: center;
   bottom: 0px;
@@ -4072,4 +4045,23 @@ input:focus {
   letter-spacing: 1px;
   margin-right: 20px;
   margin-top: 10px;
+}
+
+.guarantee {
+  color: red;
+  border: 1px solid red;
+  text-align: center;
+}
+
+.mainBtnApp {
+  background-color: rgb(238, 170, 44);
+  border-radius: 5px;
+  padding: 10px 20px;
+  transition: ease-in-out;
+  color: #fff;
+}
+.mainBtnApp:hover {
+  background-color: #fff;
+  color: rgb(238, 170, 44);
+  border: 1px solid rgb(238, 170, 44);
 }/*# sourceMappingURL=style.css.map */
