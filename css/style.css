@@ -4038,4 +4038,38 @@ input:focus {
 }
 .OurServices .Card:hover .Back {
   transform: rotateY(0);
+}
+
+.info_social {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 10px;
+  width: 100%;
+}
+.info_social img {
+  width: 50px;
+}
+
+.data {
+  display: flex;
+  gap: 4px;
+}
+.data .innerTitle {
+  color: #777;
+}
+.data .innerData {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: bold;
+}
+
+.experiance {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-right: 20px;
+  margin-top: 10px;
 }/*# sourceMappingURL=style.css.map */

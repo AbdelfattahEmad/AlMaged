@@ -2992,3 +2992,34 @@ input {
     }
   }
 }
+.info_social {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 10px;
+  width: 100%;
+  img {
+    width: 50px;
+  }
+}
+.data {
+  display: flex;
+  gap: 4px;
+  .innerTitle {
+    color: #777;
+  }
+  .innerData {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-weight: bold;
+  }
+}
+.experiance {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-right: 20px;
+  margin-top: 10px;
+}
