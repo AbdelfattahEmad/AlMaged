@@ -3965,12 +3965,15 @@ input:focus {
 .info_social {
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
-  gap: 10px;
+  gap: 4px;
   width: 100%;
 }
 .info_social img {
-  width: 50px;
+  height: 110px;
+  aspect-ratio: 1;
+  -o-object-fit: contain;
+     object-fit: contain;
+  background-color: #ffffff;
 }
 
 .data {
