@@ -150,7 +150,7 @@ input {
 
 .form-select,
 .form-control {
-  min-height: 48px;
+  min-height: 40px;
 }
 .form-select:focus,
 .form-control:focus {
@@ -2034,51 +2034,22 @@ input:focus {
   cursor: zoom-in;
 }
 
-.hideSideBtn {
-  display: flex;
-  box-shadow: 0px -2px 12px rgba(0, 0, 0, 0.1254901961);
-  position: sticky;
-  top: 0px;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 16px;
-  z-index: 10;
-  background-color: #ffffff;
-  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.1254901961);
-  color: #231f20;
-  border-radius: 16px;
-  margin-bottom: 60px;
-  transition: all 0.3s ease-in-out;
-  cursor: pointer;
-}
-.hideSideBtn .icon {
-  background-color: #ffffff;
-  border: 2px solid #191919;
-  border-radius: 100px;
-  display: flex;
-  width: 40px;
-  height: 40px;
-  align-items: center;
-  justify-content: center;
-}
-.hideSideBtn .icon svg {
-  width: 16px;
-  height: 16px;
-}
-.hideSideBtn .icon svg * {
-  fill: #191919;
-}
-
 .allWorkersSide {
   padding: 0px;
   transition: all 0.3s ease-in-out;
-  border-radius: 8px;
+  border-radius: 16px;
   display: flex;
-  align-items: center;
-  gap: 30px;
+  align-items: flex-end;
+  gap: 8px;
+  background-color: #fafafa;
+  padding: 20px;
+  flex-wrap: wrap;
+  border: 1px solid #eee;
+  margin-bottom: 20px;
 }
 .allWorkersSide .form-group {
   flex: 1;
+  min-width: 120px;
 }
 .allWorkersSide label {
   font-weight: bold;
@@ -2154,54 +2125,23 @@ input:focus {
   gap: 12px;
   padding-top: 24px;
 }
-
-@media (min-width: 992px) {
-  .hideSideBtn {
-    display: none;
-  }
+.allWorkersSide .view-button {
+  display: flex;
+  gap: 8px;
 }
-@media (max-width: 992px) {
-  .allWorkersSide {
-    position: fixed;
-    bottom: 0px;
-    right: -100%;
-    width: 100%;
-    z-index: 9999;
-    padding: 12px;
-    padding-top: 60px;
-    height: 100vh;
-    overflow: auto;
-    border-radius: 0;
-  }
-  .allWorkersSide .hideSideBtn {
-    position: fixed;
-    min-height: 60px;
-    max-width: 300px;
-    width: 100%;
-    right: -100%;
-    border-radius: 0;
-    margin: 0;
-  }
-}
-.showSide {
-  right: 0;
-  box-shadow: -1000px 0px 0 1000px rgba(35, 31, 32, 0.6705882353);
+.allWorkersSide .view-button .clear {
   background: #ffffff;
+  border: 1px solid rgb(238, 170, 44);
+  padding: 8px 20px;
+  border-radius: 8px;
 }
-.showSide .hideSideBtn {
-  right: 0;
-}
-.showSide::before {
-  content: "";
-  position: fixed;
-  right: 0;
-  top: 0;
-  bottom: 0px;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(255, 255, 255, 0.2509803922);
-  transition: all 0.3s ease-in-out;
-  z-index: -10;
+.allWorkersSide .view-button .confirm {
+  border-radius: 8px;
+  background: rgb(238, 170, 44);
+  border: 1px solid rgb(238, 170, 44);
+  color: #ffffff;
+  padding: 8px 20px;
+  flex: 1;
 }
 
 .cvPage {
@@ -2229,8 +2169,8 @@ input:focus {
 .cvPage .sub {
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid #d9bd2e;
-  padding-bottom: 24px;
+  border-bottom: 1px solid #ffffff;
+  padding-bottom: 12px;
   gap: 4px;
 }
 .cvPage .sub .title {
@@ -2264,8 +2204,8 @@ input:focus {
   display: flex;
   flex-direction: column;
   text-align: center;
-  gap: 24px;
-  padding: 120px 24px 24px;
+  gap: 12px;
+  padding: 92px 24px 24px;
 }
 .cvPage .imageCol .image {
   display: flex;
@@ -2320,10 +2260,10 @@ input:focus {
 }
 .cvPage .informationCol {
   flex: 2;
-  padding: 100px 0;
+  padding: 70px 0;
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 24px;
   position: relative;
 }
 .cvPage .informationCol::before {
@@ -2337,14 +2277,39 @@ input:focus {
   left: 20px;
   background-color: rgb(238, 170, 44);
 }
-.cvPage .informationCol .name {
+.cvPage .informationCol .head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cvPage .informationCol .head .name {
   display: flex;
   flex-direction: column;
   position: relative;
+  flex: 1;
 }
-.cvPage .informationCol .name h1 {
+.cvPage .informationCol .head .name h1 {
   color: rgb(238, 170, 44);
   font-weight: bold;
+}
+.cvPage .informationCol .head .logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.cvPage .informationCol .head .logo img {
+  height: 90px;
+}
+.cvPage .informationCol .head .logo .experiance {
+  background-color: rgb(238, 170, 44);
+  color: #ffffff;
+  padding: 8px 16px;
+  font-family: "fontBold";
+  font-size: 16px;
+  width: 100%;
+  text-align: center;
+  border-radius: 8px;
 }
 .cvPage .informationCol .category {
   display: flex;
@@ -2373,41 +2338,25 @@ input:focus {
   flex: 1;
   border-radius: 10px;
 }
-.cvPage .informationCol .category .innerInfo {
-  display: flex;
-  padding-top: 12px;
-  padding-bottom: 8px;
-}
-.cvPage .informationCol .category .innerInfo .infoRow {
+.cvPage .informationCol .category .infoRow {
   position: relative;
-  padding-right: 30px;
-  flex: 1;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cvPage .informationCol .category .infoRow .data {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 2px;
+  padding: 4px 16px;
+  flex: 1 calc(30% - 8px);
+  background-color: rgba(238, 170, 44, 0.05);
+  border-radius: 8px;
 }
-.cvPage .informationCol .category .innerInfo .infoRow::before {
-  content: "";
-  width: 2px;
-  height: 100%;
-  position: absolute;
-  left: 0;
-  top: 0;
-  background-color: #eee;
-  border-radius: 10px;
-}
-.cvPage .informationCol .category .innerInfo .infoRow:last-child::before {
-  display: none;
-}
-.cvPage .informationCol .category .innerInfo .infoRow .data {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.cvPage .informationCol .category .innerInfo .infoRow .data .innerTitle {
+.cvPage .informationCol .category .infoRow .data .innerTitle {
   color: #777;
 }
-.cvPage .informationCol .category .innerInfo .infoRow .data .innerData {
+.cvPage .informationCol .category .infoRow .data .innerData {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2415,7 +2364,7 @@ input:focus {
   font-weight: bold;
 }
 .cvPage .informationCol .category .passportData {
-  padding-top: 24px;
+  padding-top: 8px;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
@@ -2448,7 +2397,7 @@ input:focus {
   top: -40px;
   left: -70px;
   width: 80%;
-  height: 130px;
+  height: 90px;
   z-index: -1;
   background-color: #e1e1e1;
   -webkit-clip-path: ellipse(61% 58% at 46% 19%);
@@ -2471,8 +2420,8 @@ input:focus {
 }
 .cvPage .languages .Percentages {
   display: flex;
-  flex-direction: column;
   gap: 16px;
+  justify-content: space-around;
 }
 .cvPage .languages .Percentages .percentDiv {
   display: flex;
@@ -2485,14 +2434,14 @@ input:focus {
 }
 .cvPage .percent {
   position: relative;
-  width: 100px;
-  height: 100px;
+  width: 90px;
+  height: 90px;
   overflow: hidden;
 }
 .cvPage .percent .percentNum {
   position: absolute;
-  width: 80px;
-  height: 80px;
+  width: 72px;
+  height: 72px;
   z-index: 1;
   left: 50%;
   top: 50%;
@@ -2502,26 +2451,26 @@ input:focus {
   border-radius: 100%;
   background-color: rgba(238, 170, 44, 0.2);
   transform: translateX(-50%) translateY(-50%);
-  font-size: 20px !important;
+  font-size: 18px !important;
   font-weight: bold;
 }
 .cvPage .percent .percentNum span {
   font-weight: normal;
   color: #777;
-  font-size: 12px !important;
+  font-size: 10.8px !important;
 }
 .cvPage .percent .slice {
   position: absolute;
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 100px, 100px, 50px);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 90px, 90px, 45px);
 }
 .cvPage .percent .bar {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(0deg);
 }
@@ -2533,10 +2482,10 @@ input:focus {
 }
 .cvPage .percent.p51 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2548,10 +2497,10 @@ input:focus {
 }
 .cvPage .percent.p52 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2563,10 +2512,10 @@ input:focus {
 }
 .cvPage .percent.p53 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2578,10 +2527,10 @@ input:focus {
 }
 .cvPage .percent.p54 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2593,10 +2542,10 @@ input:focus {
 }
 .cvPage .percent.p55 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2608,10 +2557,10 @@ input:focus {
 }
 .cvPage .percent.p56 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2623,10 +2572,10 @@ input:focus {
 }
 .cvPage .percent.p57 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2638,10 +2587,10 @@ input:focus {
 }
 .cvPage .percent.p58 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2653,10 +2602,10 @@ input:focus {
 }
 .cvPage .percent.p59 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2668,10 +2617,10 @@ input:focus {
 }
 .cvPage .percent.p60 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2683,10 +2632,10 @@ input:focus {
 }
 .cvPage .percent.p61 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2698,10 +2647,10 @@ input:focus {
 }
 .cvPage .percent.p62 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2713,10 +2662,10 @@ input:focus {
 }
 .cvPage .percent.p63 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2728,10 +2677,10 @@ input:focus {
 }
 .cvPage .percent.p64 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2743,10 +2692,10 @@ input:focus {
 }
 .cvPage .percent.p65 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2758,10 +2707,10 @@ input:focus {
 }
 .cvPage .percent.p66 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2773,10 +2722,10 @@ input:focus {
 }
 .cvPage .percent.p67 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2788,10 +2737,10 @@ input:focus {
 }
 .cvPage .percent.p68 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2803,10 +2752,10 @@ input:focus {
 }
 .cvPage .percent.p69 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2818,10 +2767,10 @@ input:focus {
 }
 .cvPage .percent.p70 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2833,10 +2782,10 @@ input:focus {
 }
 .cvPage .percent.p71 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2848,10 +2797,10 @@ input:focus {
 }
 .cvPage .percent.p72 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2863,10 +2812,10 @@ input:focus {
 }
 .cvPage .percent.p73 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2878,10 +2827,10 @@ input:focus {
 }
 .cvPage .percent.p74 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2893,10 +2842,10 @@ input:focus {
 }
 .cvPage .percent.p75 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2908,10 +2857,10 @@ input:focus {
 }
 .cvPage .percent.p76 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2923,10 +2872,10 @@ input:focus {
 }
 .cvPage .percent.p77 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2938,10 +2887,10 @@ input:focus {
 }
 .cvPage .percent.p78 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2953,10 +2902,10 @@ input:focus {
 }
 .cvPage .percent.p79 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2968,10 +2917,10 @@ input:focus {
 }
 .cvPage .percent.p80 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2983,10 +2932,10 @@ input:focus {
 }
 .cvPage .percent.p81 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -2998,10 +2947,10 @@ input:focus {
 }
 .cvPage .percent.p82 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3013,10 +2962,10 @@ input:focus {
 }
 .cvPage .percent.p83 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3028,10 +2977,10 @@ input:focus {
 }
 .cvPage .percent.p84 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3043,10 +2992,10 @@ input:focus {
 }
 .cvPage .percent.p85 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3058,10 +3007,10 @@ input:focus {
 }
 .cvPage .percent.p86 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3073,10 +3022,10 @@ input:focus {
 }
 .cvPage .percent.p87 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3088,10 +3037,10 @@ input:focus {
 }
 .cvPage .percent.p88 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3103,10 +3052,10 @@ input:focus {
 }
 .cvPage .percent.p89 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3118,10 +3067,10 @@ input:focus {
 }
 .cvPage .percent.p90 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3133,10 +3082,10 @@ input:focus {
 }
 .cvPage .percent.p91 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3148,10 +3097,10 @@ input:focus {
 }
 .cvPage .percent.p92 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3163,10 +3112,10 @@ input:focus {
 }
 .cvPage .percent.p93 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3178,10 +3127,10 @@ input:focus {
 }
 .cvPage .percent.p94 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3193,10 +3142,10 @@ input:focus {
 }
 .cvPage .percent.p95 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3208,10 +3157,10 @@ input:focus {
 }
 .cvPage .percent.p96 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3223,10 +3172,10 @@ input:focus {
 }
 .cvPage .percent.p97 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3238,10 +3187,10 @@ input:focus {
 }
 .cvPage .percent.p98 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3253,10 +3202,10 @@ input:focus {
 }
 .cvPage .percent.p99 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -3268,10 +3217,10 @@ input:focus {
 }
 .cvPage .percent.p100 .fill {
   position: absolute;
-  border: 4px solid rgb(238, 170, 44);
-  width: 100px;
-  height: 100px;
-  clip: rect(0px, 50px, 100px, 0px);
+  border: 3.6px solid rgb(238, 170, 44);
+  width: 90px;
+  height: 90px;
+  clip: rect(0px, 45px, 90px, 0px);
   border-radius: 50%;
   transform: rotate(180deg);
 }
@@ -4039,18 +3988,14 @@ input:focus {
   font-weight: bold;
 }
 
-.experiance {
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  margin-right: 20px;
-  margin-top: 10px;
-}
-
 .guarantee {
   color: red;
   border: 1px solid red;
   text-align: center;
+  border-radius: 8px;
+  padding: 4px;
+  text-wrap: balance;
+  font-size: 13px;
 }
 
 .mainBtnApp {

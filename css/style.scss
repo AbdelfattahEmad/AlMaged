@@ -135,7 +135,7 @@ input {
 }
 .form-select,
 .form-control {
-  min-height: 48px;
+  min-height: 40px;
   &:focus {
     box-shadow: none;
   }
@@ -1285,13 +1285,7 @@ footer {
     height: 4px;
     top: 0%;
     right: 0%;
-    background: linear-gradient(
-      90deg,
-      $mainColor 0%,
-      $mainColor20 33%,
-      $mainColor 66%,
-      $mainColor05 100%
-    );
+    background: linear-gradient(90deg, $mainColor 0%, $mainColor20 33%, $mainColor 66%, $mainColor05 100%);
     background-size: 400%;
     animation: animateBg 8s linear infinite;
     border-radius: 12px;
@@ -1994,49 +1988,22 @@ input {
     }
   }
 }
-.hideSideBtn {
-  display: flex;
-  box-shadow: 0px -2px 12px rgba(0, 0, 0, 0.1254901961);
-  position: sticky;
-  top: 0px;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 16px;
-  z-index: 10;
-  background-color: $whiteColor;
-  box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.1254901961);
-  color: #231f20;
-  border-radius: 16px;
-  margin-bottom: 60px;
-  transition: all 0.3s ease-in-out;
-  cursor: pointer;
-  .icon {
-    background-color: $whiteColor;
-    border: 2px solid $darkColor;
-    border-radius: 100px;
-    display: flex;
-    width: 40px;
-    height: 40px;
-    align-items: center;
-    justify-content: center;
-    svg {
-      width: 16px;
-      height: 16px;
-      * {
-        fill: $darkColor;
-      }
-    }
-  }
-}
 .allWorkersSide {
   padding: 0px;
   transition: all 0.3s ease-in-out;
-  border-radius: 8px;
+  border-radius: 16px;
   display: flex;
-  align-items: center;
-  gap: 30px;
+  align-items: flex-end;
+  gap: 8px;
+  background-color: #fafafa;
+  padding: 20px;
+  flex-wrap: wrap;
+  border: 1px solid #eee;
+  margin-bottom: 20px;
+
   .form-group {
     flex: 1;
+    min-width: 120px;
   }
   label {
     font-weight: bold;
@@ -2116,55 +2083,26 @@ input {
       padding-top: 24px;
     }
   }
-}
-@media (min-width: 992px) {
-  .hideSideBtn {
-    display: none;
-  }
-}
-@media (max-width: 992px) {
-  .allWorkersSide {
-    position: fixed;
-    bottom: 0px;
-    right: -100%;
-    width: 100%;
-    z-index: 9999;
-    padding: 12px;
-    padding-top: 60px;
-    height: 100vh;
-    overflow: auto;
-    border-radius: 0;
-    .hideSideBtn {
-      position: fixed;
-      min-height: 60px;
-      max-width: 300px;
-      width: 100%;
-      right: -100%;
-      border-radius: 0;
-      margin: 0;
+  .view-button {
+    display: flex;
+    gap: 8px;
+    .clear {
+      background: $whiteColor;
+      border: 1px solid $mainColor;
+      padding: 8px 20px;
+      border-radius: 8px;
+    }
+    .confirm {
+      border-radius: 8px;
+      background: $mainColor;
+      border: 1px solid $mainColor;
+      color: $whiteColor;
+      padding: 8px 20px;
+      flex: 1;
     }
   }
 }
-.showSide {
-  right: 0;
-  box-shadow: -1000px 0px 0 1000px rgba(35, 31, 32, 0.6705882353);
-  background: $whiteColor;
-  .hideSideBtn {
-    right: 0;
-  }
-  &::before {
-    content: "";
-    position: fixed;
-    right: 0;
-    top: 0;
-    bottom: 0px;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(255, 255, 255, 0.2509803922);
-    transition: all 0.3s ease-in-out;
-    z-index: -10;
-  }
-}
+
 .cvPage {
   position: relative;
   overflow: hidden;
@@ -2189,8 +2127,8 @@ input {
   .sub {
     display: flex;
     flex-direction: column;
-    border-bottom: 1px solid #d9bd2e;
-    padding-bottom: 24px;
+    border-bottom: 1px solid $whiteColor;
+    padding-bottom: 12px;
     gap: 4px;
     .title {
       color: $grayColor;
@@ -2223,8 +2161,8 @@ input {
       display: flex;
       flex-direction: column;
       text-align: center;
-      gap: 24px;
-      padding: 120px 24px 24px;
+      gap: 12px;
+      padding: 92px 24px 24px;
     }
     .image {
       display: flex;
@@ -2280,10 +2218,10 @@ input {
   }
   .informationCol {
     flex: 2;
-    padding: 100px 0;
+    padding: 70px 0;
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 24px;
     position: relative;
     &::before {
       content: "";
@@ -2296,15 +2234,42 @@ input {
       left: 20px;
       background-color: $mainColor;
     }
-    .name {
+    .head{
       display: flex;
-      flex-direction: column;
-      position: relative;
-      h1 {
-        color: $mainColor;
-        font-weight: bold;
+      align-items: center;
+      gap: 8px;
+      .name {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        flex: 1;
+        h1 {
+          color: $mainColor;
+          font-weight: bold;
+        }
+      }
+      .logo{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        img{
+          height: 90px;
+
+        }
+        .experiance{
+          background-color: $mainColor;
+          color: $whiteColor;
+          padding: 8px 16px;
+          font-family: 'fontBold';
+          font-size: 16px;
+          width: 100%;
+          text-align: center;
+          border-radius: 8px;
+        }
       }
     }
+ 
     .category {
       display: flex;
       flex-direction: column;
@@ -2332,49 +2297,33 @@ input {
           border-radius: 10px;
         }
       }
-      .innerInfo {
+      .infoRow {
+        position: relative;
         display: flex;
-        padding-top: 12px;
-        padding-bottom: 8px;
-        .infoRow {
-          position: relative;
-          padding-right: 30px;
-          flex: 1;
+        gap: 8px;
+        flex-wrap: wrap;
+        .data {
           display: flex;
           flex-direction: column;
-          gap: 16px;
-          &::before {
-            content: "";
-            width: 2px;
-            height: 100%;
-            position: absolute;
-            left: 0;
-            top: 0;
-            background-color: #eee;
-            border-radius: 10px;
+          gap: 2px;
+          padding: 4px 16px;
+          flex: 1 calc(30% - 8px);
+          background-color: $mainColor05;
+          border-radius: 8px;
+          .innerTitle {
+            color: #777;
           }
-          &:last-child::before {
-            display: none;
-          }
-          .data {
+          .innerData {
             display: flex;
-            flex-direction: column;
-            gap: 4px;
-            .innerTitle {
-              color: #777;
-            }
-            .innerData {
-              display: flex;
-              align-items: center;
-              gap: 8px;
-              flex-wrap: wrap;
-              font-weight: bold;
-            }
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-weight: bold;
           }
         }
       }
       .passportData {
-        padding-top: 24px;
+        padding-top: 8px;
         display: flex;
         gap: 8px;
         flex-wrap: wrap;
@@ -2409,7 +2358,7 @@ input {
     top: -40px;
     left: -70px;
     width: 80%;
-    height: 130px;
+    height: 90px;
     z-index: -1;
     background-color: $lightBorderColor;
     clip-path: ellipse(61% 58% at 46% 19%);
@@ -2430,8 +2379,8 @@ input {
     gap: 24px;
     .Percentages {
       display: flex;
-      flex-direction: column;
       gap: 16px;
+      justify-content: space-around;
       .percentDiv {
         display: flex;
         flex-direction: column;
@@ -2443,7 +2392,7 @@ input {
       }
     }
   }
-  $PercentSize: 100px;
+  $PercentSize: 90px;
   .percent {
     position: relative;
     width: $PercentSize;
@@ -2995,17 +2944,14 @@ input {
     font-weight: bold;
   }
 }
-.experiance {
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  margin-right: 20px;
-  margin-top: 10px;
-}
 .guarantee {
   color: red;
   border: 1px solid red;
   text-align: center;
+  border-radius: 8px;
+  padding: 4px;
+  text-wrap: balance;
+  font-size: 13px;
 }
 .mainBtnApp {
   background-color: $mainColor;
