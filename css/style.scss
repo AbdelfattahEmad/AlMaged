@@ -2852,12 +2852,12 @@ input {
     }
     .swiper-button-prev {
       color: #fff;
-      background-color: rgb(238, 170, 44);
+      background-color: $mainColor;
       border-radius: 50%;
       width: 30px;
       height: 30px;
       position: absolute;
-      top: 35px;
+      top: calc(50% - 15px);
       z-index: 111;
       &::after {
         font-size: 20px;
@@ -2865,12 +2865,12 @@ input {
     }
     .swiper-button-next {
       color: #fff;
-      background-color: rgb(238, 170, 44);
+      background-color: $mainColor;
       width: 30px;
       height: 30px;
       border-radius: 50%;
       position: absolute;
-      top: 35px;
+      top: calc(50% - 15px);
       &::after {
         font-size: 20px;
       }
@@ -2881,6 +2881,7 @@ input {
     -moz-perspective: 150rem;
     position: relative;
     margin: 8px;
+    width: 100%;
     .Card_side {
       height: 25rem;
       transition: all 0.8s ease;
@@ -2892,7 +2893,7 @@ input {
       backface-visibility: hidden;
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+      box-shadow: rgba(0, 0, 0, 0.137) 0px 3px 8px;
       .Card_Picture {
         background-size: cover;
         height: 100%;
@@ -2902,12 +2903,13 @@ input {
         font-size: 1rem;
         text-transform: uppercase;
         color: white;
-        background-color: rgb(238, 170, 0, 0.5);
+        background-color: #eeaa0080;
         position: absolute;
         text-align: center;
         bottom: 0px;
         width: 100%;
         font-weight: 700;
+        padding: 8px 0;
       }
       .Details {
         padding: 2rem;

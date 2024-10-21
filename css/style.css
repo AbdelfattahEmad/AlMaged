@@ -3892,7 +3892,7 @@ input:focus {
   width: 30px;
   height: 30px;
   position: absolute;
-  top: 35px;
+  top: calc(50% - 15px);
   z-index: 111;
 }
 .OurServices .swiper .swiper-button-prev::after {
@@ -3905,7 +3905,7 @@ input:focus {
   height: 30px;
   border-radius: 50%;
   position: absolute;
-  top: 35px;
+  top: calc(50% - 15px);
 }
 .OurServices .swiper .swiper-button-next::after {
   font-size: 20px;
@@ -3915,6 +3915,7 @@ input:focus {
   -moz-perspective: 150rem;
   position: relative;
   margin: 8px;
+  width: 100%;
 }
 .OurServices .Card .Card_side {
   height: 25rem;
@@ -3927,7 +3928,7 @@ input:focus {
   backface-visibility: hidden;
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  box-shadow: rgba(0, 0, 0, 0.137) 0px 3px 8px;
 }
 .OurServices .Card .Card_side .Card_Picture {
   background-size: cover;
@@ -3938,12 +3939,13 @@ input:focus {
   font-size: 1rem;
   text-transform: uppercase;
   color: white;
-  background-color: rgba(238, 170, 0, 0.5);
+  background-color: rgba(238, 170, 0, 0.5019607843);
   position: absolute;
   text-align: center;
   bottom: 0px;
   width: 100%;
   font-weight: 700;
+  padding: 8px 0;
 }
 .OurServices .Card .Card_side .Details {
   padding: 2rem;
