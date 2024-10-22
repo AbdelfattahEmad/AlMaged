@@ -21,7 +21,7 @@
     <!-- swiper -->
     <link rel="stylesheet" href="css/swiper-bundle.min.css" />
     <!-- Custom style  -->
-    <link rel="stylesheet" href="css/style.css?v=6" />
+    <link rel="stylesheet" href="css/style.css?v=7" />
 </head>
 
 <body>
@@ -73,56 +73,62 @@
             <div class="container">
                 <form class="allWorkersSide">
                     <div class="form-group">
-                        <label for="exampleInputEmail1"> <img src="img/sand.svg" alt=""> العمر</label>
-                        <select class="form-select" aria-label="Default select example">
-                            <option selected> الكل</option>
-                            <option value="1">من 20 ل 30</option>
-                            <option value="2">من 31 ل 40</option>
-                            <option value="3">من 41 الي 50</option>
+                        <label for="age"> <img src="img/sand.svg" alt=""> العمر</label>
+                        <select class="form-select" id="age" name="age">
+                            <option selected value="">الكل</option>
+                            <option value="20-30">من 20 ل 30</option>
+                            <option value="31-40">من 31 ل 40</option>
+                            <option value="41-50">من 41 الي 50</option>
                         </select>
                     </div>
+                
                     <div class="form-group">
-                        <label for="exampleInputEmail1"> <img src="img/bag.svg" alt=""> المهنه </label>
-                        <select class="form-select" aria-label="Default select example">
-                            <option selected>الكل </option>
-                            <option value="1">عائله منزليه</option>
-                            <option value="2">سائق خاص</option>
+                        <label for="job"> <img src="img/bag.svg" alt=""> المهنه </label>
+                        <select class="form-select" id="job" name="job">
+                            <option selected value="">الكل</option>
+                            <option value="household">عائله منزليه</option>
+                            <option value="driver">سائق خاص</option>
                         </select>
                     </div>
+                
                     <div class="form-group">
-                        <label for="exampleInputEmail1"> <img src="img/qa3ba.svg" alt=""> الديانه</label>
-                        <select class="form-select" aria-label="Default select example">
-                            <option selected>الكل </option>
-                            <option value="1">عائله منزليه</option>
-                            <option value="2">سائق خاص</option>
+                        <label for="religion"> <img src="img/qa3ba.svg" alt=""> الديانه</label>
+                        <select class="form-select" id="religion" name="religion">
+                            <option selected value="">الكل</option>
+                            <option value="islam">الإسلام</option>
+                            <option value="christianity"> غير الاسلام </option>
                         </select>
                     </div>
+                
                     <div class="form-group">
-                        <label for="exampleInputEmail1"> <img src="img/star.svg" alt=""> الخبره</label>
-                        <select class="form-select" aria-label="Default select example">
-                            <option selected> الكل</option>
-                            <option value="1">من 20 ل 30</option>
-                            <option value="2">من 31 ل 40</option>
-                            <option value="3">من 41 الي 50</option>
+                        <label for="experience"> <img src="img/star.svg" alt=""> الخبره</label>
+                        <select class="form-select" id="experience" name="experience">
+                            <option selected value="">الكل</option>
+                            <option value="1-5">من 1 ل 5 سنوات</option>
+                            <option value="6-10">من 6 ل 10 سنوات</option>
+                            <option value="11-15">من 11 ل 15 سنة</option>
                         </select>
                     </div>
+                
                     <div class="form-group">
-                        <label for="exampleInputEmail1"> <img src="img/flag.svg" alt="" /> الجنسيه</label>
-                        <select class="form-select" aria-label="Default select example">
-                            <option selected>الكل </option>
-                            <option value="1">الهند</option>
-                            <option value="2">اوغندا</option>
-                            <option value="3">بنجلادش</option>
-                            <option value="4">الفلبين</option>
-                            <option value="5">موريتانيا</option>
-                            <option value="6">جيبوتي</option>
+                        <label for="nationality"> <img src="img/flag.svg" alt="" /> الجنسيه</label>
+                        <select class="form-select" id="nationality" name="nationality">
+                            <option selected value="">الكل</option>
+                            <option value="india">الهند</option>
+                            <option value="uganda">اوغندا</option>
+                            <option value="bangladesh">بنجلادش</option>
+                            <option value="philippines">الفلبين</option>
+                            <option value="mauritania">موريتانيا</option>
+                            <option value="djibouti">جيبوتي</option>
                         </select>
                     </div>
+                
                     <div class="control view-button">
-                        <button class="btn clear" type="button"> اعادة تهيئة </button>
-                        <button class="btn confirm" type="submit"> تاكيد </button>
+                        <button class="btn clear" type="reset">اعادة تهيئة</button>
+                        <button class="btn confirm" type="submit">تأكيد</button>
                     </div>
                 </form>
+                
                 <div class="workers-list">
                     <div class="row">
                         <div class="col-md-6 col-xl-4 p-2">
@@ -136,13 +142,13 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : مسلم </p>
-                                        <p> الخبره : </p>
+                                        <p> الخبره : 10 سنوات </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
                                     </p>
                                     <div class="actions">
-                                        <a data-fancybox="user2-CV" href="img/users/cv.png">
+                                        <a data-fancybox="user2-CV" href="img/users/cvNew.png">
                                             <button class="btn"> مشاهدة CV </button>
                                         </a>
                                         <a data-fancybox="user2-video" href="img/users/video.mp4">
@@ -167,13 +173,13 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : </p>
+                                        <p> الخبره : 10 سنوات </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
                                     </p>
                                     <div class="actions">
-                                        <a data-fancybox="user3-CV" href="img/users/cv.png">
+                                        <a data-fancybox="user3-CV" href="img/users/cvNew.png">
                                             <button class="btn"> مشاهدة CV </button>
                                         </a>
                                         <a data-fancybox="user3-video" href="img/users/video.mp4">
@@ -198,13 +204,13 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : </p>
+                                        <p> الخبره : 10 سنوات </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
                                     </p>
                                     <div class="actions">
-                                        <a data-fancybox="user4-CV" href="img/users/cv.png">
+                                        <a data-fancybox="user4-CV" href="img/users/cvNew.png">
                                             <button class="btn"> مشاهدة CV </button>
                                         </a>
                                         <a data-fancybox="user4-video" href="img/users/video.mp4">
@@ -229,13 +235,13 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : </p>
+                                        <p> الخبره : 10 سنوات </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
                                     </p>
                                     <div class="actions">
-                                        <a data-fancybox="user5-CV" href="img/users/cv.png">
+                                        <a data-fancybox="user5-CV" href="img/users/cvNew.png">
                                             <button class="btn"> مشاهدة CV </button>
                                         </a>
                                         <a data-fancybox="user5-video" href="img/users/video.mp4">
@@ -260,13 +266,13 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : </p>
+                                        <p> الخبره : 10 سنوات </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
                                     </p>
                                     <div class="actions">
-                                        <a data-fancybox="user3-CV" href="img/users/cv.png">
+                                        <a data-fancybox="user3-CV" href="img/users/cvNew.png">
                                             <button class="btn"> مشاهدة CV </button>
                                         </a>
                                         <a data-fancybox="user3-video" href="img/users/video.mp4">
@@ -291,13 +297,13 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : </p>
+                                        <p> الخبره : 10 سنوات </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
                                     </p>
                                     <div class="actions">
-                                        <a data-fancybox="user4-CV" href="img/users/cv.png">
+                                        <a data-fancybox="user4-CV" href="img/users/cvNew.png">
                                             <button class="btn"> مشاهدة CV </button>
                                         </a>
                                         <a data-fancybox="user4-video" href="img/users/video.mp4">
@@ -322,13 +328,13 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : </p>
+                                        <p> الخبره : 10 سنوات </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
                                     </p>
                                     <div class="actions">
-                                        <a data-fancybox="user5-CV" href="img/users/cv.png">
+                                        <a data-fancybox="user5-CV" href="img/users/cvNew.png">
                                             <button class="btn"> مشاهدة CV </button>
                                         </a>
                                         <a data-fancybox="user5-video" href="img/users/video.mp4">
@@ -353,13 +359,13 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : </p>
+                                        <p> الخبره : 10 سنوات </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
                                     </p>
                                     <div class="actions">
-                                        <a data-fancybox="user6-CV" href="img/users/cv.png">
+                                        <a data-fancybox="user6-CV" href="img/users/cvNew.png">
                                             <button class="btn"> مشاهدة CV </button>
                                         </a>
                                         <a data-fancybox="user6-video" href="img/users/video.mp4">
@@ -384,13 +390,13 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : </p>
+                                        <p> الخبره : 10 سنوات </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
                                     </p>
                                     <div class="actions">
-                                        <a data-fancybox="user7-CV" href="img/users/cv.png">
+                                        <a data-fancybox="user7-CV" href="img/users/cvNew.png">
                                             <button class="btn"> مشاهدة CV </button>
                                         </a>
                                         <a data-fancybox="user7-video" href="img/users/video.mp4">
@@ -523,7 +529,7 @@
     <!-- swiper -->
     <script src="js/swiper-bundle.min.js"></script>
     <!-- custom -->
-    <script src="js/custom.js?v=6"></script>
+    <script src="js/custom.js?v=7"></script>
 </body>
 
 </html>
