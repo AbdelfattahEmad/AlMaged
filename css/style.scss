@@ -717,7 +717,6 @@ header {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-
   .expertise {
     position: absolute;
     left: 50%;
@@ -738,7 +737,6 @@ header {
     border-radius: 200px;
     border-radius: 100%;
     padding: 24px 0;
-
     span {
       font-family: "fontBold";
       font-size: 50px;
@@ -2003,7 +2001,6 @@ input {
   flex-wrap: wrap;
   border: 1px solid #eee;
   margin-bottom: 20px;
-
   .form-group {
     flex: 1;
     min-width: 120px;
@@ -2105,7 +2102,6 @@ input {
     }
   }
 }
-
 .cvPage {
   position: relative;
   overflow: hidden;
@@ -2227,6 +2223,17 @@ input {
       }
     }
   }
+  .passportNumbers {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    border: 1px solid $lightBorderColor;
+    width: fit-content;
+    padding: 4px 12px;
+    span {
+      font-weight: bold;
+    }
+  }
   .informationCol {
     flex: 2;
     padding: 70px 0;
@@ -2254,9 +2261,11 @@ input {
         flex-direction: column;
         position: relative;
         flex: 1;
-        h4 {
+        gap: 4px;
+        h3 {
           color: $mainColor;
           font-weight: bold;
+          line-height: 32px;
         }
       }
       .logo {
@@ -2279,7 +2288,6 @@ input {
         }
       }
     }
-
     .category {
       display: flex;
       flex-direction: column;
@@ -2469,6 +2477,26 @@ input {
       &.p#{$j} .bar {
         transform: rotate((360/100 * $j) + deg);
       }
+    }
+  }
+  .experienceYears {
+    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    background-color: $mainColor;
+    width: 100px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $whiteColor;
+    font-weight: bold;
+    flex-direction: column;
+    gap: 2px;
+    margin-right: auto;
+    span {
+      font-family: "fontBold";
+      margin-top: 4px;
+      font-size: 40px;
+      line-height: 30px;
     }
   }
 }
