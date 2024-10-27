@@ -926,8 +926,7 @@ header.headerAnimate .inner {
   -o-object-fit: cover;
      object-fit: cover;
   height: 100%;
-  -o-object-position: top;
-     object-position: top;
+  max-height: 600px;
 }
 .aboutPage .statistic {
   padding: 8px 0;
