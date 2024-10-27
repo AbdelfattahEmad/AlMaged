@@ -2163,6 +2163,14 @@ input:focus {
 .cvPage .languages .title {
   color: #191919;
 }
+.cvPage table {
+  width: 100%;
+}
+.cvPage table td,
+.cvPage table th {
+  padding: 8px 12px;
+  border: 1px solid #e1e1e1;
+}
 .cvPage .sub {
   display: flex;
   flex-direction: column;
@@ -2285,7 +2293,7 @@ input:focus {
   position: relative;
   flex: 1;
 }
-.cvPage .informationCol .head .name h2 {
+.cvPage .informationCol .head .name h4 {
   color: rgb(238, 170, 44);
   font-weight: bold;
 }
@@ -2296,14 +2304,14 @@ input:focus {
   gap: 8px;
 }
 .cvPage .informationCol .head .logo img {
-  height: 90px;
+  height: 70px;
 }
 .cvPage .informationCol .head .logo .experiance {
   background-color: rgb(238, 170, 44);
   color: #ffffff;
   padding: 8px 16px;
   font-family: "fontBold";
-  font-size: 16px;
+  font-size: 13px;
   width: 100%;
   text-align: center;
   border-radius: 8px;
@@ -3992,6 +4000,7 @@ input:focus {
 .data {
   display: flex;
   gap: 4px;
+  align-items: center;
 }
 .data .innerTitle {
   color: #777;
