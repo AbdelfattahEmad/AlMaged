@@ -2889,38 +2889,49 @@ input {
     .Card_side {
       height: 25rem;
       transition: all 0.8s ease;
-      background-color: bisque;
+      background-color: $whiteColor;
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       backface-visibility: hidden;
-      border-radius: 10px;
+      border-radius: 16px;
       overflow: hidden;
       box-shadow: rgba(0, 0, 0, 0.137) 0px 3px 8px;
       .Card_Picture {
         background-size: cover;
         height: 100%;
         position: relative;
+        &::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-color: #00000050;
+        }
       }
       .Heading {
         font-size: 1rem;
         text-transform: uppercase;
         color: white;
-        background-color: #eeaa0080;
+        background-color: $mainColor;
         position: absolute;
         text-align: center;
         bottom: 0px;
         width: 100%;
         font-weight: 700;
         padding: 8px 0;
+        z-index: 2;
       }
       .Details {
         padding: 2rem;
         ul {
           list-style: none;
-          width: 80%;
+          padding: 12px;
           margin: 0 auto;
+          text-wrap: balance;
           li {
             text-align: center;
             font-size: 1.1rem;
@@ -2959,8 +2970,8 @@ input {
         }
         p {
           text-align: center;
-          font-weight: 600;
-          font-size: 15px;
+          text-wrap: balance;
+          font-size: 14px;
         }
       }
     }

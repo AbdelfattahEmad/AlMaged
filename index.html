@@ -415,7 +415,7 @@
                 <div class="Card p-2">
                   <div class="Card_side Front">
                     <div class="Card_Picture img_one">
-                      <img src="img/choose.jpg" alt="" />
+                      <img src="img/Selection of workers.webp" alt="" />
                       <h2 class="Heading">اختيار العمالـه</h2>
                     </div>
                   </div>
@@ -438,7 +438,7 @@
                 <div class="Card p-2">
                   <div class="Card_side Front">
                     <div class="Card_Picture img_two">
-                      <img src="img/maidc.jpg" alt="" />
+                      <img src="img/contracting.jpg" alt="" />
                       <h2 class="Heading">خدمه التعاقد الالكتروني</h2>
                     </div>
                   </div>
@@ -457,7 +457,7 @@
                 <div class="Card p-2">
                   <div class="Card_side Front">
                     <div class="Card_Picture img_three">
-                      <img src="img/dman.jpg" alt="" />
+                      <img src="img/Warranty.jpg" alt="" />
                       <h2 class="Heading">الضمان</h2>
                     </div>
                   </div>
@@ -479,7 +479,7 @@
                 <div class="Card p-2">
                   <div class="Card_side Front">
                     <div class="Card_Picture img_four">
-                      <img src="img/maide.jpg" alt="" />
+                      <img src="img/Medical examination.jpg" alt="" />
                       <h2 class="Heading">الفحص الطبي</h2>
                     </div>
                   </div>
@@ -502,7 +502,7 @@
                 <div class="Card p-2">
                   <div class="Card_side Front">
                     <div class="Card_Picture img_five">
-                      <img src="img/maid6.jpg" alt="" />
+                      <img src="img/Training and accommodation.jpg" alt="" />
                       <h2 class="Heading">التدريب والايواء</h2>
                     </div>
                   </div>
@@ -525,7 +525,7 @@
                 <div class="Card p-2">
                   <div class="Card_side Front">
                     <div class="Card_Picture img_six">
-                      <img src="img/rive.jpg" alt="" />
+                      <img src="img/arrive.jpg" alt="" />
                       <h2 class="Heading">الوصول</h2>
                     </div>
                   </div>
@@ -1093,6 +1093,14 @@
             slidesPerView: 4,
           },
         },
+      });
+      // Add event listeners for mouseenter and mouseleave
+      var swiperContainer = document.querySelector(".mySwiper");
+      swiperContainer.addEventListener("mouseenter", function () {
+        swiper.autoplay.stop();
+      });
+      swiperContainer.addEventListener("mouseleave", function () {
+        swiper.autoplay.start();
       });
     </script>
   </body>

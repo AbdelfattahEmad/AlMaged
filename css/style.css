@@ -3936,13 +3936,13 @@ input:focus {
 .OurServices .Card .Card_side {
   height: 25rem;
   transition: all 0.8s ease;
-  background-color: bisque;
+  background-color: #ffffff;
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   backface-visibility: hidden;
-  border-radius: 10px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: rgba(0, 0, 0, 0.137) 0px 3px 8px;
 }
@@ -3951,25 +3951,36 @@ input:focus {
   height: 100%;
   position: relative;
 }
+.OurServices .Card .Card_side .Card_Picture::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3137254902);
+}
 .OurServices .Card .Card_side .Heading {
   font-size: 1rem;
   text-transform: uppercase;
   color: white;
-  background-color: rgba(238, 170, 0, 0.5019607843);
+  background-color: rgb(238, 170, 44);
   position: absolute;
   text-align: center;
   bottom: 0px;
   width: 100%;
   font-weight: 700;
   padding: 8px 0;
+  z-index: 2;
 }
 .OurServices .Card .Card_side .Details {
   padding: 2rem;
 }
 .OurServices .Card .Card_side .Details ul {
   list-style: none;
-  width: 80%;
+  padding: 12px;
   margin: 0 auto;
+  text-wrap: balance;
 }
 .OurServices .Card .Card_side .Details ul li {
   text-align: center;
@@ -4008,8 +4019,8 @@ input:focus {
 }
 .OurServices .Card .Back .contnet_Back p {
   text-align: center;
-  font-weight: 600;
-  font-size: 15px;
+  text-wrap: balance;
+  font-size: 14px;
 }
 .OurServices .Card:hover .Front {
   transform: rotateY(180deg);
