@@ -2285,7 +2285,7 @@ input:focus {
   position: relative;
   flex: 1;
 }
-.cvPage .informationCol .head .name h1 {
+.cvPage .informationCol .head .name h2 {
   color: rgb(238, 170, 44);
   font-weight: bold;
 }
