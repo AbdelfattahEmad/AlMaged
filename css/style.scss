@@ -417,7 +417,7 @@ header {
     border-radius: 12px;
     text-align: center;
     transition: $transition;
-    width: min(100% - 8px, 1100px);
+    width: min(100% - 8px, 1150px);
     background-color: $whiteColor;
     border: 1px solid $lightBorderColor;
     .navbar-brand {
@@ -705,29 +705,6 @@ header {
     }
   }
 }
-.warning {
-  width: min(100% - 24px, 1320px);
-  text-align: center;
-  padding: 8px 24px;
-  margin: 8px auto;
-  border-radius: 12px;
-  position: relative;
-  z-index: 20;
-  position: fixed;
-  bottom: 0px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  p {
-    flex: 1;
-  }
-  .btnClose {
-    padding: 8px;
-    font-size: 24px;
-    line-height: 14px;
-  }
-}
 .services {
   position: relative;
   z-index: 2;
@@ -741,11 +718,11 @@ header {
   gap: 12px;
   flex-wrap: wrap;
 
-  .expertise{
+  .expertise {
     position: absolute;
     left: 50%;
     top: -100px;
-    transform: translateX(-50%); ;
+    transform: translateX(-50%);
     width: 200px;
     aspect-ratio: 1;
     z-index: -1;
@@ -762,18 +739,15 @@ header {
     border-radius: 100%;
     padding: 24px 0;
 
-
-
-    span{
-      font-family: 'fontBold';
+    span {
+      font-family: "fontBold";
       font-size: 50px;
       line-height: 40px;
       color: $mainColor;
-       small{
+      small {
         color: $darkColor;
         font-size: 18px;
-       }
-
+      }
     }
   }
   .service {
@@ -831,6 +805,14 @@ header {
       }
     }
   }
+  .warning {
+    width: 100%;
+    background-color: #c10e0e;
+    color: $whiteColor;
+    text-align: center;
+    padding: 12px;
+    border-radius: 12px;
+  }
 }
 .aboutPage {
   padding: 80px 0;
@@ -846,11 +828,11 @@ header {
     font-size: 40px;
     line-height: 1.2;
   }
-  .experiance{
+  .experiance {
     background-color: $mainColor;
     color: $whiteColor;
     padding: 8px 16px;
-    font-family: 'fontBold';
+    font-family: "fontBold";
     font-size: 16px;
     width: fit-content;
     text-align: center;
@@ -958,8 +940,9 @@ header {
     padding: 20px;
     border-radius: 10px;
     position: relative;
-    color: $whiteColor;
     height: 100%;
+    background-color: $mainColor05;
+    border: 2px dashed $mainColor20;
     .icon {
       position: absolute;
       left: -36px;
@@ -971,10 +954,13 @@ header {
       align-items: center;
       justify-content: center;
       border-radius: 10px;
-      box-shadow: -5px 10px 25px rgba(56, 152, 226, 0.4);
+      box-shadow: -5px 10px 25px $mainColor20;
       svg {
-        width: 64px;
-        height: 64px;
+        width: 48px;
+        height: 48px;
+        * {
+          fill: $mainColor;
+        }
       }
     }
     .largeNumber {
@@ -984,39 +970,10 @@ header {
     }
     .title {
       font-family: "fontBold";
+      color: $mainColor;
     }
     .description {
       opacity: 0.9;
-    }
-    &.skyLight {
-      .icon {
-        box-shadow: 0px 0px 40px rgb(124 181 234 / 70%);
-        svg * {
-          fill: #654321;
-        }
-      }
-      background-color: #654321;
-      box-shadow: 0px 0px 40px rgba(237, 201, 111, 0.2);
-    }
-    &.yellowLight {
-      .icon {
-        box-shadow: 0px 0px 40px rgb(234 200 124 / 70%);
-        svg * {
-          fill: #eac87c;
-        }
-      }
-      box-shadow: 0px 0px 40px rgb(234 200 124 / 70%);
-      background-color: #eac87c;
-    }
-    &.pinkLight {
-      .icon {
-        box-shadow: 0px 0px 40px rgb(206 167 217 / 50%);
-        svg * {
-          fill: #50c878;
-        }
-      }
-      background-color: #50c878;
-      filter: drop-shadow(0px 0px 8px rgba(150, 240, 80, 0.6));
     }
   }
 }
@@ -2280,7 +2237,7 @@ input {
       left: 20px;
       background-color: $mainColor;
     }
-    .head{
+    .head {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -2294,20 +2251,19 @@ input {
           font-weight: bold;
         }
       }
-      .logo{
+      .logo {
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 8px;
-        img{
+        img {
           height: 90px;
-
         }
-        .experiance{
+        .experiance {
           background-color: $mainColor;
           color: $whiteColor;
           padding: 8px 16px;
-          font-family: 'fontBold';
+          font-family: "fontBold";
           font-size: 16px;
           width: 100%;
           text-align: center;
@@ -2315,7 +2271,7 @@ input {
         }
       }
     }
- 
+
     .category {
       display: flex;
       flex-direction: column;
@@ -2986,11 +2942,10 @@ input {
   gap: 4px;
   width: 100%;
   img {
-   height: 110px;
-   aspect-ratio: 1;
-   object-fit: contain;
-   background-color: $whiteColor;
-
+    height: 110px;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background-color: $whiteColor;
   }
 }
 .data {

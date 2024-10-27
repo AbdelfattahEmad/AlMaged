@@ -441,7 +441,7 @@ header .inner {
   border-radius: 12px;
   text-align: center;
   transition: 0.3s ease-in-out;
-  width: min(100% - 8px, 1100px);
+  width: min(100% - 8px, 1150px);
   background-color: #ffffff;
   border: 1px solid #e1e1e1;
 }
@@ -737,30 +737,6 @@ header.headerAnimate .inner {
   }
 }
 
-.warning {
-  width: min(100% - 24px, 1320px);
-  text-align: center;
-  padding: 8px 24px;
-  margin: 8px auto;
-  border-radius: 12px;
-  position: relative;
-  z-index: 20;
-  position: fixed;
-  bottom: 0px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-}
-.warning p {
-  flex: 1;
-}
-.warning .btnClose {
-  padding: 8px;
-  font-size: 24px;
-  line-height: 14px;
-}
-
 .services {
   position: relative;
   z-index: 2;
@@ -853,6 +829,14 @@ header.headerAnimate .inner {
 .services .service:hover:before {
   top: -50px;
   left: -50px;
+}
+.services .warning {
+  width: 100%;
+  background-color: #c10e0e;
+  color: #ffffff;
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
 }
 
 .aboutPage {
@@ -988,8 +972,9 @@ header.headerAnimate .inner {
   padding: 20px;
   border-radius: 10px;
   position: relative;
-  color: #ffffff;
   height: 100%;
+  background-color: rgba(238, 170, 44, 0.05);
+  border: 2px dashed rgba(238, 170, 44, 0.2);
 }
 .aboutServices .aboutServicesBox .icon {
   position: absolute;
@@ -1002,11 +987,14 @@ header.headerAnimate .inner {
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  box-shadow: -5px 10px 25px rgba(56, 152, 226, 0.4);
+  box-shadow: -5px 10px 25px rgba(238, 170, 44, 0.2);
 }
 .aboutServices .aboutServicesBox .icon svg {
-  width: 64px;
-  height: 64px;
+  width: 48px;
+  height: 48px;
+}
+.aboutServices .aboutServicesBox .icon svg * {
+  fill: rgb(238, 170, 44);
 }
 .aboutServices .aboutServicesBox .largeNumber {
   font-size: 40px;
@@ -1015,39 +1003,10 @@ header.headerAnimate .inner {
 }
 .aboutServices .aboutServicesBox .title {
   font-family: "fontBold";
+  color: rgb(238, 170, 44);
 }
 .aboutServices .aboutServicesBox .description {
   opacity: 0.9;
-}
-.aboutServices .aboutServicesBox.skyLight {
-  background-color: #654321;
-  box-shadow: 0px 0px 40px rgba(237, 201, 111, 0.2);
-}
-.aboutServices .aboutServicesBox.skyLight .icon {
-  box-shadow: 0px 0px 40px rgba(124, 181, 234, 0.7);
-}
-.aboutServices .aboutServicesBox.skyLight .icon svg * {
-  fill: #654321;
-}
-.aboutServices .aboutServicesBox.yellowLight {
-  box-shadow: 0px 0px 40px rgba(234, 200, 124, 0.7);
-  background-color: #eac87c;
-}
-.aboutServices .aboutServicesBox.yellowLight .icon {
-  box-shadow: 0px 0px 40px rgba(234, 200, 124, 0.7);
-}
-.aboutServices .aboutServicesBox.yellowLight .icon svg * {
-  fill: #eac87c;
-}
-.aboutServices .aboutServicesBox.pinkLight {
-  background-color: #50c878;
-  filter: drop-shadow(0px 0px 8px rgba(150, 240, 80, 0.6));
-}
-.aboutServices .aboutServicesBox.pinkLight .icon {
-  box-shadow: 0px 0px 40px rgba(206, 167, 217, 0.5);
-}
-.aboutServices .aboutServicesBox.pinkLight .icon svg * {
-  fill: #50c878;
 }
 
 .countries {

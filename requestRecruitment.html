@@ -26,44 +26,41 @@
 
 <body>
     <!-- ================  header ================= -->
-    <header>
-        <section class="inner">
-            <!-- brand -->
-            <a class="navbar-brand" href="index.html">
-                <img loading="lazy" src="img/logo.svg" alt="image">
-            </a>
-            <!-- navbar -->
-            <nav class="navbar navbar-expand-lg">
-                <button class="navbar-toggler">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-nav">
-                    <a class="logo" href="index.html">
-                        <img loading="lazy" src="img/logo.svg" alt="image">
-                    </a>
-                    <a class="navLink" href="index.html#"> الرئيسية </a>
-                    <a class="navLink" href="index.html#about"> من نحن </a>
-                    <div class="dropdown">
-                        <button class="dropdown-toggle" data-bs-toggle="dropdown"> خدماتنا </button>
-                        <div class="dropdown-menu">
-                            <a class="dropdown-item " href="index.html#OurServices"> اختيار العماله </a>
-                            <a class="dropdown-item " href="index.html#OurServices"> خدمه التعاقد الالكتروني </a>
-                            <a class="dropdown-item " href="index.html#OurServices"> الضمان </a>
-                            <a class="dropdown-item " href="index.html#OurServices"> الفحص الطبي </a>
-                            <a class="dropdown-item " href="index.html#OurServices"> التدريب والايواء </a>
-                            <a class="dropdown-item " href="index.html#OurServices"> الوصول </a>
-                        </div>
-                    </div>
-                    <a class="navLink" href="index.html#countries"> دول الاستقدام </a>
-                    <a class="navLink" href="index.html#requirements"> متطلبات الاستقدام </a>
-                    <a class="navLink" href="index.html#faqs"> الأسئلة الشائعة </a>
-                    <a class="navLink" href="index.html#contact"> تواصل معنا </a>
-                    <a class="navLink mainBtn" href="login.html"> تسجيل الدخول </a>
-                </div>
-            </nav>
-            <a class="outlineGradient language" href="#!"> <span> EN </span> </a>
-        </section>
-    </header>
+  <header>
+    <section class="inner">
+      <!-- brand -->
+      <a class="navbar-brand" href="index.html">
+        <img loading="lazy" src="img/logo.svg" alt="image">
+      </a>
+      <!-- navbar -->
+      <nav class="navbar navbar-expand-lg">
+        <button class="navbar-toggler">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="navbar-nav">
+          <a class="logo" href="index.html">
+            <img loading="lazy" src="img/logo.svg" alt="image">
+          </a>
+          <a class="navLink" href="index.html#"> الرئيسية </a>
+          <a class="navLink" href="index.html#about"> من نحن </a>
+          <a class="navLink" href="index.html#OurServices">  خدماتنا   </a>
+          <!-- <div class="dropdown">
+            <button class="dropdown-toggle" data-bs-toggle="dropdown"> للتقديم </button>
+            <div class="dropdown-menu">
+              <a class="dropdown-item " href="requestRecruitment.html"> طلب استقدام </a>
+              <a class="dropdown-item " href="requestRecruitment.html"> نقل خدمات </a>
+            </div>
+          </div> -->
+          <a class="navLink" href="index.html#countries"> دول الاستقدام </a>
+          <a class="navLink" href="index.html#requirements"> متطلبات الاستقدام </a>
+          <a class="navLink" href="index.html#faqs"> الأسئلة الشائعة </a>
+          <a class="navLink" href="index.html#contact"> تواصل معنا </a>
+          <a class="navLink mainBtn" href="login.html"> تسجيل الدخول </a>
+        </div>
+      </nav>
+      <a class="outlineGradient language" href="#!"> <span> EN </span> </a>
+    </section>
+  </header>
     <!--(((((((((((((((((((((((()))))))))))))))))))))))-->
     <!--((((((((((((((((((( content )))))))))))))))))))-->
     <!--(((((((((((((((((((((((()))))))))))))))))))))))-->
@@ -81,7 +78,7 @@
                             <option value="41-50">من 41 الي 50</option>
                         </select>
                     </div>
-                
+
                     <div class="form-group">
                         <label for="job"> <img src="img/bag.svg" alt=""> المهنه </label>
                         <select class="form-select" id="job" name="job">
@@ -90,7 +87,7 @@
                             <option value="driver">سائق خاص</option>
                         </select>
                     </div>
-                
+
                     <div class="form-group">
                         <label for="religion"> <img src="img/qa3ba.svg" alt=""> الديانه</label>
                         <select class="form-select" id="religion" name="religion">
@@ -99,17 +96,17 @@
                             <option value="christianity"> غير الاسلام </option>
                         </select>
                     </div>
-                
+
                     <div class="form-group">
                         <label for="experience"> <img src="img/star.svg" alt=""> الخبره</label>
                         <select class="form-select" id="experience" name="experience">
                             <option selected value="">الكل</option>
-                            <option value="1-5">من 1 ل 5 سنوات</option>
-                            <option value="6-10">من 6 ل 10 سنوات</option>
-                            <option value="11-15">من 11 ل 15 سنة</option>
+                            <option value=""> سبق العمل </option>
+                            <option value=""> لم يسبق العمل </option>
+
                         </select>
                     </div>
-                
+
                     <div class="form-group">
                         <label for="nationality"> <img src="img/flag.svg" alt="" /> الجنسيه</label>
                         <select class="form-select" id="nationality" name="nationality">
@@ -122,13 +119,13 @@
                             <option value="djibouti">جيبوتي</option>
                         </select>
                     </div>
-                
+
                     <div class="control view-button">
                         <button class="btn clear" type="reset">اعادة تهيئة</button>
                         <button class="btn confirm" type="submit">تأكيد</button>
                     </div>
                 </form>
-                
+
                 <div class="workers-list">
                     <div class="row">
                         <div class="col-md-6 col-xl-4 p-2">
@@ -142,7 +139,7 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : مسلم </p>
-                                        <p> الخبره : 10 سنوات </p>
+                                        <p> الخبره : لم يسبق العمل </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
@@ -173,7 +170,7 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : 10 سنوات </p>
+                                        <p> الخبره : لم يسبق العمل </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
@@ -204,7 +201,7 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : 10 سنوات </p>
+                                        <p> الخبره : لم يسبق العمل </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
@@ -235,7 +232,7 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : 10 سنوات </p>
+                                        <p> الخبره : لم يسبق العمل </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
@@ -266,7 +263,7 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : 10 سنوات </p>
+                                        <p> الخبره : لم يسبق العمل </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
@@ -297,7 +294,7 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : 10 سنوات </p>
+                                        <p> الخبره : لم يسبق العمل </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
@@ -328,7 +325,7 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : 10 سنوات </p>
+                                        <p> الخبره : لم يسبق العمل </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
@@ -359,7 +356,7 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : 10 سنوات </p>
+                                        <p> الخبره : لم يسبق العمل </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
@@ -390,7 +387,7 @@
                                         <p> الجنسية : الفلبين </p>
                                         <p> المهنة : سائق خاص </p>
                                         <p> الديانة : غير مسلم </p>
-                                        <p> الخبره : 10 سنوات </p>
+                                        <p> الخبره : لم يسبق العمل </p>
                                     </div>
                                     <p class="guarantee">لضمان حقك، لا يتم سداد الرسوم بعد الحجز إلا عند طريق
                                         منصة مساند
