@@ -1008,21 +1008,27 @@ header.headerAnimate .inner {
   opacity: 0.9;
 }
 
-.countries {
-  position: relative;
-  padding: 80px 0;
-  background-color: rgba(238, 170, 44, 0.05);
-}
-.countries .countriesTitleHeading {
-  padding: 24px;
+.titleHeading {
+  padding: 24px 0;
   position: relative;
   text-align: center;
   text-wrap: balance;
 }
-.countries .countriesTitleHeading h2 {
+@media (max-width: 768px) {
+  .titleHeading {
+    padding: 24px;
+  }
+}
+.titleHeading h2 {
   margin: 0px auto;
   font-family: "fontBold";
   color: rgb(238, 170, 44);
+}
+
+.countries {
+  position: relative;
+  padding: 80px 0;
+  background-color: rgba(238, 170, 44, 0.05);
 }
 .countries .countriesBlock {
   padding: 20px;
@@ -1158,17 +1164,6 @@ header.headerAnimate .inner {
   position: relative;
   padding: 80px 0 80px 0;
 }
-.requirements .requirementsTitleHeading {
-  padding: 24px;
-  position: relative;
-  text-wrap: balance;
-  width: min(100% - 24px, 800px);
-}
-.requirements .requirementsTitleHeading h2 {
-  margin: 0px auto;
-  font-family: "fontBold";
-  color: rgb(238, 170, 44);
-}
 .requirements .sectionTitle h3 {
   font-size: 22px;
   text-align: center;
@@ -1209,16 +1204,6 @@ header.headerAnimate .inner {
   background-color: rgba(238, 170, 44, 0.05);
   background-size: cover;
   padding: 80px 0;
-}
-.contact .contactTitleHeading {
-  padding: 24px 0;
-  position: relative;
-  text-wrap: balance;
-  width: min(100% - 24px, 800px);
-}
-.contact .contactTitleHeading h4 {
-  font-family: "fontBold";
-  color: rgb(238, 170, 44);
 }
 .contact .contactBlock {
   display: flex;
@@ -3869,17 +3854,6 @@ input:focus {
 
 .OurServices {
   padding: 40px 0 0;
-}
-.OurServices .countriesTitleHeading {
-  padding: 24px;
-  position: relative;
-  text-align: center;
-  text-wrap: balance;
-}
-.OurServices .countriesTitleHeading h2 {
-  margin: 0px auto;
-  font-family: "fontBold";
-  color: rgb(238, 170, 44);
 }
 .OurServices .swiper {
   width: 100%;
