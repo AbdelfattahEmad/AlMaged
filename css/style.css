@@ -3548,15 +3548,53 @@ input:focus {
   font-size: 40px;
   line-height: 30px;
 }
-
-.space {
-  height: 70px;
-  display: block;
+.cvPage .info_social {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
 }
-@media print {
-  .space {
-    display: none;
-  }
+.cvPage .info_social img {
+  height: 110px;
+  aspect-ratio: 1;
+  -o-object-fit: contain;
+     object-fit: contain;
+  background-color: #ffffff;
+}
+.cvPage .data {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.cvPage .data .innerTitle {
+  color: #777;
+}
+.cvPage .data .innerData {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: bold;
+}
+.cvPage .socialMedia {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.cvPage .socialMedia a {
+  border: 1px dashed #d1d1d1;
+  padding: 4px;
+  padding-left: 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  min-width: -moz-fit-content;
+  min-width: fit-content;
+  gap: 8px;
+  font-weight: bold;
+  flex: 1;
 }
 
 .profile {
@@ -4002,36 +4040,6 @@ input:focus {
   transform: rotateY(0);
 }
 
-.info_social {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-}
-.info_social img {
-  height: 110px;
-  aspect-ratio: 1;
-  -o-object-fit: contain;
-     object-fit: contain;
-  background-color: #ffffff;
-}
-
-.data {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-}
-.data .innerTitle {
-  color: #777;
-}
-.data .innerData {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-weight: bold;
-}
-
 .guarantee {
   color: red;
   border: 1px solid red;
@@ -4040,17 +4048,4 @@ input:focus {
   padding: 4px;
   text-wrap: balance;
   font-size: 13px;
-}
-
-.mainBtnApp {
-  background-color: rgb(238, 170, 44);
-  border-radius: 5px;
-  padding: 10px 20px;
-  transition: ease-in-out;
-  color: #fff;
-}
-.mainBtnApp:hover {
-  background-color: #fff;
-  color: rgb(238, 170, 44);
-  border: 1px solid rgb(238, 170, 44);
 }/*# sourceMappingURL=style.css.map */
