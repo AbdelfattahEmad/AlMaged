@@ -1192,21 +1192,6 @@ header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        svg {
-          width: 28px;
-          height: 28px;
-          margin: 0px 2px;
-          padding: 5px;
-          border-radius: 50%;
-        }
-        .Whats_icon {
-          fill: #00b67c;
-          border: 1px solid #00b67c;
-        }
-        .call_icon {
-          fill: #007cb6;
-          border: 1px solid #007cb6;
-        }
         img {
           width: 30px;
         }
@@ -2565,7 +2550,8 @@ input {
       // justify-content: center;
       min-width: fit-content;
       gap: 8px;
-      font-weight: bold; // font-family: "fontBold";
+      font-weight: bold;
+      // font-family: "fontBold";
       flex: 1;
     }
   }
