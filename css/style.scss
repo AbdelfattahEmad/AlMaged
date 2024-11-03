@@ -670,7 +670,7 @@ header {
         }
         .sliderTitle {
           color: $whiteColor;
-          font-family: "fontBold";
+          //font-family: "fontBold";
           font-size: 30px;
           text-wrap: balance;
           @media (max-width: 768px) {
@@ -1189,8 +1189,26 @@ header {
       flex-direction: column;
       gap: 12px;
       .link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
         svg {
+          width: 28px;
+          height: 28px;
           margin: 0px 2px;
+          padding: 5px;
+          border-radius: 50%;
+        }
+        .Whats_icon {
+          fill: #00b67c;
+          border: 1px solid #00b67c;
+        }
+        .call_icon {
+          fill: #007cb6;
+          border: 1px solid #007cb6;
+        }
+        img {
+          width: 30px;
         }
       }
       &:hover {
