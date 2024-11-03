@@ -706,16 +706,17 @@ header.headerAnimate .inner {
 .mainSlider .swiper .swiper-slide .info .sliderTitle {
   color: #ffffff;
   font-family: "fontBold";
-  font-size: 35px;
+  font-size: 30px;
   text-wrap: balance;
 }
 @media (max-width: 768px) {
   .mainSlider .swiper .swiper-slide .info .sliderTitle {
-    font-size: 32px;
+    font-size: 28px;
   }
 }
 .mainSlider .swiper .swiper-slide .info .hint {
   color: #ffffff;
+  font-size: 30px;
 }
 .mainSlider .swiper-slide-active .sliderTitle {
   animation: fadeInUp 1s 0.75s both;
@@ -1217,7 +1218,10 @@ header.headerAnimate .inner {
   transition: 0.3s ease-in-out;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+}
+.contact .contactBlock .contactBox .link svg {
+  margin: 0px 2px;
 }
 .contact .contactBlock .contactBox:hover {
   box-shadow: 0px 0px 25px rgba(238, 170, 44, 0.2);

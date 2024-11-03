@@ -671,14 +671,15 @@ header {
         .sliderTitle {
           color: $whiteColor;
           font-family: "fontBold";
-          font-size: 35px;
+          font-size: 30px;
           text-wrap: balance;
           @media (max-width: 768px) {
-            font-size: 32px;
+            font-size: 28px;
           }
         }
         .hint {
           color: $whiteColor;
+          font-size: 30px;
         }
       }
     }
@@ -981,7 +982,7 @@ header {
   text-align: center;
   text-wrap: balance;
   @media (max-width: 768px) {
-    padding: 24px ;
+    padding: 24px;
   }
   h2 {
     margin: 0px auto;
@@ -1186,7 +1187,12 @@ header {
       transition: $transition;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
+      .link {
+        svg {
+          margin: 0px 2px;
+        }
+      }
       &:hover {
         box-shadow: 0px 0px 25px $mainColor20;
       }
@@ -1269,7 +1275,13 @@ footer {
     height: 4px;
     top: 0%;
     right: 0%;
-    background: linear-gradient(90deg, $mainColor 0%, $mainColor20 33%, $mainColor 66%, $mainColor05 100%);
+    background: linear-gradient(
+      90deg,
+      $mainColor 0%,
+      $mainColor20 33%,
+      $mainColor 66%,
+      $mainColor05 100%
+    );
     background-size: 400%;
     animation: animateBg 8s linear infinite;
     border-radius: 12px;
@@ -2463,7 +2475,16 @@ input {
     }
   }
   .experienceYears {
-    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    clip-path: polygon(
+      30% 0%,
+      70% 0%,
+      100% 30%,
+      100% 70%,
+      70% 100%,
+      30% 100%,
+      0% 70%,
+      0% 30%
+    );
     background-color: $mainColor;
     width: 100px;
     aspect-ratio: 1;
@@ -2509,13 +2530,13 @@ input {
       font-weight: bold;
     }
   }
-  .socialMedia{
+  .socialMedia {
     display: flex;
     align-items: center;
     gap: 4px;
     flex-wrap: wrap;
     width: 100%;
-    a{
+    a {
       // background-color: $mainColor20;
       border: 1px dashed #d1d1d1;
       padding: 4px;
@@ -2526,8 +2547,7 @@ input {
       // justify-content: center;
       min-width: fit-content;
       gap: 8px;
-      font-weight: bold;
-      // font-family: "fontBold";
+      font-weight: bold; // font-family: "fontBold";
       flex: 1;
     }
   }
