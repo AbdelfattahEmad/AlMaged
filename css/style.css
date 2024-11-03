@@ -1878,6 +1878,13 @@ input:focus {
   left: 10px;
   top: 10px;
 }
+.worker-box .worker-right-content P {
+  color: red;
+  border: 1px solid red;
+  padding: 4px;
+  font-size: 12px;
+  border-radius: 8px;
+}
 .worker-box .worker-right-content .worker-age {
   font-weight: 600;
   color: #606062;

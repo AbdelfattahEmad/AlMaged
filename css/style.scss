@@ -1841,6 +1841,13 @@ input {
     position: absolute;
     left: 10px;
     top: 10px;
+    P {
+      color: red;
+      border: 1px solid red;
+      padding: 4px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
     .worker-age {
       font-weight: 600;
       color: #606062;
@@ -2550,8 +2557,7 @@ input {
       // justify-content: center;
       min-width: fit-content;
       gap: 8px;
-      font-weight: bold;
-      // font-family: "fontBold";
+      font-weight: bold; // font-family: "fontBold";
       flex: 1;
     }
   }
