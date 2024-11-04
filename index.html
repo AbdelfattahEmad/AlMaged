@@ -673,7 +673,7 @@
               data-bs-parent="#faqAccordion">
               <div class="accordion-body">
                 1- الدخول على موقع الماجد للاستقدام
-                <a href="https://almaged.com">almaged.com</a>
+                <a href="https://almaged.com" style="color: rgb(238, 170, 44);">almaged.com</a>
 
 
                 <br />
@@ -766,7 +766,8 @@
                 عامل - نوع التأشيرة عمل ) .
                 <br />
 
-                3 – الدخول على صفحة مساند (<a href="https://www.musaned.com.sa">www.musaned.com.sa</a> ) <br />
+                3 – الدخول على صفحة مساند (<a href="https://www.musaned.com.sa"
+                  style="color: rgb(238, 170, 44);">www.musaned.com.sa</a> ) <br />
                 4 – تسجيل الدخول على حسابكم او تسجيل حساب جديد من اختيار ايقونة تسجيل الدخول ( اعلا الشاشة يسار ) .
                 .<br />
                 5 – بعد الدخول على الحساب يرجى الضغط على حسابي ( اعلا الشاشة يسار ) و تعبئة البيانات المطلوبة حتى تظهر
@@ -800,7 +801,8 @@
 
                 يرجى التوجه لصفحة ضوابط منح تأشيرات استقدام عمال الخدمة المنزلية ومن في حكمهم للأفراد في منصة مساند
                 عبر
-                الرابط التالي ( <a href="https://musaned.com.sa/terms/faq_reg"> https://musaned.com.sa/terms/faq_reg
+                الرابط التالي ( <a href="https://musaned.com.sa/terms/faq_reg" style="color: rgb(238, 170, 44);">
+                  https://musaned.com.sa/terms/faq_reg
                 </a>
                 )
 
@@ -812,6 +814,7 @@
         </div>
       </div>
     </section>
+    
     <!-- contact -->
     <section class="contact" id="contact">
       <div class="container">
@@ -870,14 +873,14 @@
 
 
 
-                  <a href="#!" class="link" onclick="sendWhatsApp()">
+                  <a href="#!" class="link">
                     - 0544554957
-                    <img src="img/whatsaap.svg" alt="" />
+                    <img src="img/whatsaap.svg" alt="" onclick="sendWhatsApp()" />
                   </a>
 
-                  <a href="#!" class="link" onclick="makeCall()">
+                  <a href="#!" class="link">
                     - 0506766333
-                    <img src="img/call.svg" alt="" />
+                    <img src="img/call.svg" alt="" onclick="makeCall()" />
 
 
 
@@ -1071,14 +1074,14 @@
   <!--Send WhatsApp message and call-->
   <script>
     function sendWhatsApp() {
-      const phoneNumber = '0126766333'; //    هنا
+      const phoneNumber = '+9660126766333'; //    هنا
       const message = 'مرحباً!';
       const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
       window.open(whatsappLink, '_blank');
     }
 
     function makeCall() {
-      const phoneNumber = '0506766333'; //  
+      const phoneNumber = '=+9660506766333'; //  
       const callLink = `tel:${phoneNumber}`;
       window.open(callLink);
     }
